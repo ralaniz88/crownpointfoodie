@@ -1,0 +1,6 @@
+'use strict';
+const q=document.querySelector('#q'), cat=document.querySelector('#cat'), list=document.querySelector('#list');
+const categories=[...new Set(restaurants.flatMap(r=>r.categories))].sort();
+categories.forEach(c=>cat.add(new Option(c,c)));
+function render(){const query=q.value.trim().toLocaleLowerCase();const rows=restaurants.filter(r=>(!cat.value||r.categories.includes(cat.value))&&[r.name,...r.categories].join(' ').toLocaleLowerCase().includes(query)).sort((a,b)=>a.name.localeCompare(b.name));document.querySelector('#count').textContent=rows.length+' restaurant'+(rows.length===1?'':'s');list.replaceChildren(...rows.map(r=>{const article=document.createElement('article'),tag=document.createElement('small'),heading=document.createElement('h3');tag.textContent=r.categories.join(' / ');heading.textContent=r.name;article.append(tag,heading);if(r.website){const link=document.createElement('a');link.href=r.website;link.textContent='Restaurant website';article.append(link)}return article}));if(!rows.length){const p=document.createElement('p');p.textContent='No matching restaurants. Try another search or cuisine.';list.append(p)}}
+q.addEventListener('input',render);cat.addEventListener('change',render);render();

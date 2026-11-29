@@ -68,3 +68,27 @@ body.cp-prelaunch-open{overflow:hidden}#cp-prelaunch-dialog{position:fixed;inset
 
 /* Dietary discovery: shared layout across city sites. */
 .dietary-shortcuts{margin:24px 0;padding:24px;border:1px solid #ded8cc;border-radius:14px;background:#fff;color:#252525}.dietary-shortcuts h2{margin:5px 0 8px}.dietary-shortcuts p{margin:0 0 16px;color:#62675d}.dietary-shortcut-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}.dietary-shortcut{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center;padding:14px 8px;min-height:85px;border:1px solid #dcded5;border-radius:10px;background:#f8faf6;color:#253e2c;text-decoration:none;font-size:14px;font-weight:700}.dietary-shortcut-icon{font-size:26px;line-height:1.2}.dietary-shortcut:hover{background:#e5f1e5;border-color:#477a52}.dietary-shortcut-more{display:inline-block;margin-top:16px;color:#254a31;font-weight:700}.dietary-filter{padding:18px 20px}.dietary-filter summary{font-size:16px}.dietary-filter .dietary-group+.dietary-group{border-top:1px solid #e5e1d9;margin-top:18px;padding-top:4px}.dietary-filter .dietary-choice{position:relative;border-radius:999px;padding:10px 14px;min-height:42px;box-sizing:border-box;background:#fff;color:#343c35}.dietary-filter .dietary-choice input{position:absolute;opacity:0;width:1px;height:1px}.dietary-filter .dietary-choice:has(input:checked){background:#285a39;color:#fff;border-color:#285a39}.dietary-filter .dietary-choice:has(input:checked)::before{content:'✓';font-weight:800}.dietary-filter .dietary-choice:has(input:focus-visible),.dietary-shortcut:focus-visible,.dietary-shortcut-more:focus-visible{outline:3px solid #9a732a;outline-offset:3px}.dietary-filter-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;margin-top:14px}.dietary-filter-actions button{border-radius:8px;padding:10px 14px;cursor:pointer;font-weight:700;min-height:42px}.dietary-filter-actions .dietary-clear{background:#fff;color:#35453a;border:1px solid #ccc}.dietary-filter-actions .dietary-apply{background:#285a39;color:white;border:1px solid #285a39}@media(max-width:850px){.dietary-shortcut-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:480px){.dietary-shortcuts{padding:16px}.dietary-shortcut-grid{gap:7px}.dietary-shortcut{font-size:12px;padding:10px 5px}.dietary-filter{padding:14px}.dietary-filter-actions{justify-content:stretch}.dietary-filter-actions button{flex:1}}
+
+/* Temporary fictional offer design preview. */
+.demo-ad-notice{font-size:13px;font-weight:650;color:#705a36;background:#fff6e3;border:1px solid #e9d6ad;border-radius:9px;padding:10px 14px}
+.demo-ad-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:20px;align-items:stretch}
+.foodie-demo-card{margin:0;display:flex;flex-direction:column;background:#fff;padding:0;border:1px solid #dfd7c9;border-radius:16px;overflow:hidden;box-shadow:0 6px 22px #2820150d;max-width:550px}
+.demo-ad-art{min-height:245px;position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:34px 16px 24px;background:#203b30;color:#fff8e9;isolation:isolate;overflow:hidden}
+.demo-ad-art:before{content:'';position:absolute;inset:10px;border:1px solid #efd49666;border-radius:6px;z-index:-1}
+.demo-pizza{background:radial-gradient(ellipse at top right,#47624a,#203b30 72%)}
+.demo-pasta{background:radial-gradient(ellipse at top right,#a85c4e,#6b2a28 75%)}
+.demo-happy{background:radial-gradient(ellipse at top right,#75613d,#282c35 80%)}
+.demo-ad-label{position:absolute;top:15px;font:700 9px system-ui;letter-spacing:.1em;color:#fff3cf}
+.demo-ad-brand{font-size:11px;letter-spacing:.24em;margin:8px 0 12px;font-weight:750}
+.demo-ad-kicker{font-size:11px;letter-spacing:.18em;color:#f0d6a0;font-weight:700}
+.demo-ad-price{display:block;font:bold clamp(32px,5vw,52px)/1.15 Georgia;color:#f7d892;margin:10px 0}
+.demo-ad-title{font:italic 21px Georgia}
+.demo-ad-body{padding:20px;display:flex;flex-direction:column;flex:1;align-items:flex-start}
+.demo-ad-restaurant{color:#756343;font-size:10px;font-weight:800;letter-spacing:.09em}
+.demo-ad-body h3{font:700 24px Georgia;margin:9px 0 6px}
+.demo-ad-body p{font-size:14px;line-height:1.55;margin:5px 0 12px;color:#565750}
+.demo-ad-body .demo-ad-schedule{font-weight:700;color:#304b36}
+.demo-ad-actions{display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin-top:auto;padding-top:8px;width:100%}
+.demo-ad-actions .button{background:#294635;color:#fff;padding:11px 17px;font-size:14px;font-weight:700}
+.demo-ad-detail{font-size:13px;font-weight:650;color:#294635}
+#offer-detail .foodie-demo-card{max-width:100%}

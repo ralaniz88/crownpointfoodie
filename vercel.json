@@ -1,5 +1,20 @@
 {
-  "framework": null,
-  "buildCommand": null,
-  "outputDirectory": "."
+  "cleanUrls": true,
+  "rewrites": [
+    {
+      "source": "/restaurants/:slug",
+      "destination": "/restaurant.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
+  ]
 }

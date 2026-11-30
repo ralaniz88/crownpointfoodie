@@ -758,3 +758,6 @@ const portageSeed=[
   }
 ];
 const crownPointSeed=portageSeed;
+
+// Mutable directory collection expected by the shared directory renderer.
+const restaurants=portageSeed.map(r=>({...r,categories:[...r.categories]}));

@@ -174,9 +174,33 @@ const portageSeed=[
     "doordash_url": "https://www.doordash.com/store/dari-dip---5469-central-ave-portage-36544961/",
     "description": "Neighborhood ice cream shop with soft-serve cones, sundaes, shakes, banana splits and casual snacks. Drive-through and outdoor seating make it a convenient stop for a family treat.",
     "vegetarian": true,
-    "hours_notice": "Confirm seasonal operating hours directly.",
+    "hours_notice": "Published regular hours; confirm seasonal hours.",
     "profile_review_date": "2026-11-29",
-    "dietary_tags_enabled": true
+    "dietary_tags_enabled": true,
+    "weekly_hours": {
+      "Mon": [
+        "11:00-22:00"
+      ],
+      "Tue": [
+        "11:00-22:00"
+      ],
+      "Wed": [
+        "11:00-22:00"
+      ],
+      "Thu": [
+        "11:00-22:00"
+      ],
+      "Fri": [
+        "11:00-22:00"
+      ],
+      "Sat": [
+        "11:00-22:00"
+      ],
+      "Sun": [
+        "11:00-22:00"
+      ]
+    },
+    "hours_source": "https://www.restaurantji.com/in/portage/dari-dip-/"
   },
   {
     "id": "pt-5",
@@ -200,7 +224,29 @@ const portageSeed=[
     "doordash_url": "https://www.doordash.com/store/el-charrito-mexican-grill-portage-26243320/",
     "ubereats_url": "https://www.ubereats.com/store/el-charrito-mexican-grill/KkiBGaFuU1OLILQ7SjfKnw",
     "description": "Mexican grill featuring birria tacos, burritos, fajitas, enchiladas, carne asada and house salsas. Offers dine-in meals, cocktails and takeout or delivery.",
-    "profile_review_date": "2026-11-29"
+    "profile_review_date": "2026-11-29",
+    "weekly_hours": {
+      "Mon": [
+        "11:00-21:00"
+      ],
+      "Tue": [],
+      "Wed": [
+        "11:00-21:00"
+      ],
+      "Thu": [
+        "11:00-21:00"
+      ],
+      "Fri": [
+        "11:00-21:00"
+      ],
+      "Sat": [
+        "11:00-21:00"
+      ],
+      "Sun": [
+        "11:00-19:00"
+      ]
+    },
+    "hours_source": "https://www.google.com/maps/search/?api=1&query=El+Charrito+Mexican+Grill+Portage+IN"
   },
   {
     "id": "pt-6",
@@ -226,7 +272,31 @@ const portageSeed=[
     "vegetarian": true,
     "dietary_notes": "Vegetarian plate and falafel listed. Confirm vegan modifications, gluten content and shared preparation with staff.",
     "profile_review_date": "2026-11-29",
-    "dietary_tags_enabled": true
+    "dietary_tags_enabled": true,
+    "weekly_hours": {
+      "Mon": [
+        "10:00-21:00"
+      ],
+      "Tue": [
+        "10:00-21:00"
+      ],
+      "Wed": [
+        "10:00-21:00"
+      ],
+      "Thu": [
+        "10:00-21:00"
+      ],
+      "Fri": [
+        "10:00-21:00"
+      ],
+      "Sat": [
+        "10:00-21:00"
+      ],
+      "Sun": [
+        "10:00-20:00"
+      ]
+    },
+    "hours_source": "https://www.google.com/maps/search/?api=1&query=Meraki+Greek+Street+Food+Portage+IN"
   },
   {
     "id": "pt-7",
@@ -236,7 +306,7 @@ const portageSeed=[
     ],
     "primary_category": "Pub & Bar",
     "address": "2548 Portage Mall, Portage, IN 46368",
-    "phone": "219-762-7305",
+    "phone": "219-706-9188",
     "website": null,
     "city_slug": "portage",
     "approved": true,
@@ -245,9 +315,34 @@ const portageSeed=[
     "soup_enabled": false,
     "verificationStatus": "researched",
     "address_source": "https://business.portageinchamber.com/list/ql/restaurants-food-beverages-21",
-    "description": "Neighborhood sports pub at Portage Mall with casual American pub fare and drinks. A local gathering place for sports and a relaxed meal.",
+    "description": "Hometown sports pub operating since 1999, serving breakfast, burgers, sandwiches and pub appetizers. Pool, shuffleboard and outdoor seating complement the neighborhood gathering spot.",
     "menu_url": "https://moods.netwaiter.com/portage/about/",
-    "profile_review_date": "2026-11-29"
+    "profile_review_date": "2026-11-29",
+    "weekly_hours": {
+      "Mon": [
+        "07:00-01:00"
+      ],
+      "Tue": [
+        "07:00-02:00"
+      ],
+      "Wed": [
+        "07:00-02:00"
+      ],
+      "Thu": [
+        "07:00-02:00"
+      ],
+      "Fri": [
+        "07:00-02:00"
+      ],
+      "Sat": [
+        "07:00-02:00"
+      ],
+      "Sun": [
+        "07:00-01:00"
+      ]
+    },
+    "hours_source": "https://www.google.com/maps/search/?api=1&query=Moods+Bar+Portage+IN",
+    "hours_notice": "Bar hours; kitchen hours may differ."
   },
   {
     "id": "pt-8",
@@ -380,9 +475,31 @@ const portageSeed=[
     "verificationStatus": "researched",
     "address_source": "https://business.portageinchamber.com/list/ql/restaurants-food-beverages-21",
     "menu_url": "https://pasexpresschickens.com/menu",
-    "ordering_url": "https://pasexpresschickens.com/menu",
+    "ordering_url": null,
     "description": "Northwest Indiana chicken spot serving fried chicken, sandwiches, appetizers, sides and hearty dinners. Its Portage location offers takeout and online ordering.",
-    "profile_review_date": "2026-11-29"
+    "profile_review_date": "2026-11-29",
+    "weekly_hours": {
+      "Mon": [],
+      "Tue": [
+        "11:00-19:00"
+      ],
+      "Wed": [
+        "11:00-19:00"
+      ],
+      "Thu": [
+        "11:00-19:00"
+      ],
+      "Fri": [
+        "11:00-19:00"
+      ],
+      "Sat": [
+        "11:00-19:00"
+      ],
+      "Sun": []
+    },
+    "hours_source": "https://www.beyondmenu.com/65366/portage/pa-s-chicken-express-portage-46368/info.aspx",
+    "hours_notice": "Sunday hours conflict across listings; call to confirm.",
+    "ubereats_url": "https://www.ubereats.com/store/pas-chicken-express-portage/p-ld9Pm8X2moxYUQvVwctg"
   },
   {
     "id": "pt-12",
@@ -449,7 +566,36 @@ const portageSeed=[
     "address_source": "https://business.portageinchamber.com/list/ql/restaurants-food-beverages-21",
     "menu_url": "https://www.schoophamburgers.com/portage-indiana-menu",
     "description": "Classic Northwest Indiana diner known for thin, griddled hamburgers, fries and shakes. The Portage location also features breakfast and traditional diner favorites.",
-    "profile_review_date": "2026-11-29"
+    "profile_review_date": "2026-11-29",
+    "weekly_hours": {
+      "Mon": [
+        "07:00-21:00"
+      ],
+      "Tue": [
+        "07:00-21:00"
+      ],
+      "Wed": [
+        "07:00-21:00"
+      ],
+      "Thu": [
+        "07:00-21:00"
+      ],
+      "Fri": [
+        "07:00-22:00"
+      ],
+      "Sat": [
+        "07:00-22:00"
+      ],
+      "Sun": [
+        "07:00-21:00"
+      ]
+    },
+    "hours_source": "https://www.schoophamburgers.com/locations",
+    "ordering_url": "https://toast.app/r/schoops-hamburgers-inc/order",
+    "ubereats_url": "https://www.ubereats.com/store/schoops-hamburgers-portage/CPeyvWnxW0uUYdy_Ithybw",
+    "vegetarian": true,
+    "dietary_tags_enabled": true,
+    "dietary_notes": "Breakfast pancakes and eggs available; ask about shared griddle and ingredients."
   },
   {
     "id": "pt-14",
@@ -480,7 +626,31 @@ const portageSeed=[
     ],
     "dietary_notes": "Dairy-free and vegan choices appear on the ordering menu; confirm flavors and shared scoop equipment before ordering.",
     "profile_review_date": "2026-11-29",
-    "dietary_tags_enabled": true
+    "dietary_tags_enabled": true,
+    "weekly_hours": {
+      "Mon": [
+        "11:00-22:00"
+      ],
+      "Tue": [
+        "11:00-22:00"
+      ],
+      "Wed": [
+        "11:00-22:00"
+      ],
+      "Thu": [
+        "11:00-22:00"
+      ],
+      "Fri": [
+        "11:00-22:00"
+      ],
+      "Sat": [
+        "11:00-22:00"
+      ],
+      "Sun": [
+        "11:00-22:00"
+      ]
+    },
+    "hours_source": "https://www.restaurantji.com/in/portage/super-scoops-ice-cream-/"
   },
   {
     "id": "pt-15",
@@ -492,7 +662,7 @@ const portageSeed=[
     "primary_category": "Boba Tea",
     "address": "6502 US Highway 6, Portage, IN 46368",
     "phone": null,
-    "website": null,
+    "website": "https://ec7a66b179d1c8f4b1003de8513237d5d3322b93.web.ordersave.com/portage",
     "city_slug": "portage",
     "approved": true,
     "is_example": false,
@@ -503,7 +673,8 @@ const portageSeed=[
     "menu_url": "https://www.ubereats.com/store/teazentea/-XqnxOPdUO-agPn-axJ3Jw",
     "ubereats_url": "https://www.ubereats.com/store/teazentea/-XqnxOPdUO-agPn-axJ3Jw",
     "description": "Bubble tea shop offering milk teas and specialty tea drinks. Choose from the drink menu for a refreshing stop or order through delivery where available.",
-    "profile_review_date": "2026-11-29"
+    "profile_review_date": "2026-11-29",
+    "hours_notice": "Regular hours not verified; check directly."
   },
   {
     "id": "pt-16",
@@ -563,7 +734,7 @@ const portageSeed=[
     "primary_category": "Pub & Bar",
     "address": "2542 Portage Mall, Portage, IN 46368",
     "phone": "219-764-4995",
-    "website": null,
+    "website": "https://www.socialgoatin.com/",
     "city_slug": "portage",
     "approved": true,
     "is_example": false,
@@ -571,9 +742,29 @@ const portageSeed=[
     "soup_enabled": false,
     "verificationStatus": "researched",
     "address_source": "https://business.portageinchamber.com/list/ql/restaurants-food-beverages-21",
-    "menu_url": "https://restaurantguru.com/Clancys-Irish-Pub-Portage-Indiana-2/menu",
-    "description": "Portage Mall neighborhood bar and eatery offering casual pub food, drinks and entertainment. Contact the venue directly for current kitchen hours and events.",
-    "profile_review_date": "2026-11-29"
+    "menu_url": "https://www.restaurantji.com/in/portage/clancys-irish-pub-/",
+    "description": "Neighborhood pub and entertainment venue at Portage Mall, offering flatbreads, sandwiches, fish and casual American fare. Check its event listings for music and special gatherings.",
+    "profile_review_date": "2026-11-29",
+    "weekly_hours": {
+      "Mon": [],
+      "Tue": [],
+      "Wed": [
+        "16:00-22:00"
+      ],
+      "Thu": [
+        "16:00-22:00"
+      ],
+      "Fri": [
+        "14:00-23:00"
+      ],
+      "Sat": [
+        "12:00-23:00"
+      ],
+      "Sun": [
+        "12:00-17:00"
+      ]
+    },
+    "hours_source": "https://www.restaurantji.com/in/portage/clancys-irish-pub-/"
   },
   {
     "id": "pt-18",
@@ -595,8 +786,32 @@ const portageSeed=[
     "menu_url": "https://order.toasttab.com/online/tocayos",
     "ordering_url": "https://order.toasttab.com/online/tocayos",
     "ubereats_url": "https://www.ubereats.com/store/tocayos/EIrY7QqMW8eMOxnDuSTGcw",
-    "description": "Mexican eatery offering customizable entrées, burritos, quesadillas, appetizers and sides. Online ordering and delivery are available when the restaurant is accepting orders.",
-    "profile_review_date": "2026-11-29"
+    "description": "Mexican takeout spot featuring customizable tacos, quesabirria, burritos, fajitas and street corn. Its online menu offers a range of fillings, toppings, sides and children's meals.",
+    "profile_review_date": "2026-11-29",
+    "weekly_hours": {
+      "Mon": [
+        "11:00-20:00"
+      ],
+      "Tue": [
+        "11:00-20:00"
+      ],
+      "Wed": [
+        "11:00-20:00"
+      ],
+      "Thu": [
+        "11:00-20:00"
+      ],
+      "Fri": [
+        "11:00-20:00"
+      ],
+      "Sat": [
+        "11:00-20:00"
+      ],
+      "Sun": [
+        "11:00-18:30"
+      ]
+    },
+    "hours_source": "https://toast.app/r/tocayos/order"
   },
   {
     "id": "pt-19",
@@ -608,7 +823,7 @@ const portageSeed=[
     ],
     "primary_category": "Breakfast & Brunch",
     "address": "3051 Willowcreek Rd, Portage, IN 46368",
-    "phone": null,
+    "phone": "219-764-8283",
     "website": "https://www.facebook.com/Tates-Place-107506489269394",
     "city_slug": "portage",
     "approved": true,
@@ -619,8 +834,35 @@ const portageSeed=[
     "address_source": "https://www.restaurantji.com/in/portage/",
     "menu_url": "https://www.ubereats.com/store/tates-place-portage/nf0YHOabV2KPUE-h2_j5CQ",
     "ubereats_url": "https://www.ubereats.com/store/tates-place-portage/nf0YHOabV2KPUE-h2_j5CQ",
-    "description": "Neighborhood diner serving breakfast, lunch and American comfort food. Its menu features familiar diner favorites, sandwiches and hearty plates.",
-    "profile_review_date": "2026-11-29"
+    "description": "Family-run-style breakfast and lunch diner offering omelets, skillets, pancakes, sandwiches and homemade-style desserts. A relaxed spot for a morning meal or early lunch.",
+    "profile_review_date": "2026-11-29",
+    "weekly_hours": {
+      "Mon": [
+        "07:00-14:00"
+      ],
+      "Tue": [
+        "07:00-14:00"
+      ],
+      "Wed": [
+        "07:00-14:00"
+      ],
+      "Thu": [
+        "07:00-14:00"
+      ],
+      "Fri": [
+        "07:00-14:00"
+      ],
+      "Sat": [
+        "07:00-14:00"
+      ],
+      "Sun": [
+        "07:00-14:00"
+      ]
+    },
+    "hours_source": "https://www.restaurantji.com/in/portage/tates-place-/",
+    "vegetarian": true,
+    "dietary_tags_enabled": true,
+    "dietary_notes": "Vegetable omelets are listed; ask about cooking surfaces."
   },
   {
     "id": "pt-20",

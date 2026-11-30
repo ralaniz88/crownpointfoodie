@@ -365,61 +365,99 @@ const portageSeed=[
     "id": "pt-11",
     "name": "PA's Chicken Express",
     "categories": [
-      "Chicken"
+      "Chicken",
+      "American"
     ],
     "primary_category": "Chicken",
     "address": "2803 Monnier St, Portage, IN 46368",
     "phone": "219-786-1045",
-    "website": null,
+    "website": "https://www.pasexpresschicken.com/",
     "city_slug": "portage",
     "approved": true,
     "is_example": false,
     "featured": false,
     "soup_enabled": false,
-    "verificationStatus": "candidate",
-    "address_source": "https://business.portageinchamber.com/list/ql/restaurants-food-beverages-21"
+    "verificationStatus": "researched",
+    "address_source": "https://business.portageinchamber.com/list/ql/restaurants-food-beverages-21",
+    "menu_url": "https://pasexpresschickens.com/menu",
+    "ordering_url": "https://pasexpresschickens.com/menu",
+    "description": "Northwest Indiana chicken spot serving fried chicken, sandwiches, appetizers, sides and hearty dinners. Its Portage location offers takeout and online ordering.",
+    "profile_review_date": "2026-11-29"
   },
   {
     "id": "pt-12",
     "name": "Pop's Italian Beef & Sausage",
     "categories": [
-      "Sandwiches & Subs"
+      "Sandwiches & Subs",
+      "Burgers"
     ],
     "primary_category": "Sandwiches & Subs",
     "address": "6475 US Highway 6, Portage, IN 46368",
-    "phone": null,
-    "website": null,
+    "phone": "219-706-9946",
+    "website": "https://popsbeef.com/location/portage/",
     "city_slug": "portage",
     "approved": true,
     "is_example": false,
     "featured": false,
     "soup_enabled": false,
-    "verificationStatus": "candidate",
-    "address_source": "https://business.portageinchamber.com/list/ql/restaurants-food-beverages-21"
+    "verificationStatus": "researched",
+    "address_source": "https://business.portageinchamber.com/list/ql/restaurants-food-beverages-21",
+    "menu_url": "https://popsbeef.com/menus/portage/",
+    "weekly_hours": {
+      "Mon": [
+        "10:30-20:00"
+      ],
+      "Tue": [
+        "10:30-20:00"
+      ],
+      "Wed": [
+        "10:30-20:00"
+      ],
+      "Thu": [
+        "10:30-20:00"
+      ],
+      "Fri": [
+        "10:30-20:00"
+      ],
+      "Sat": [
+        "10:30-20:00"
+      ],
+      "Sun": []
+    },
+    "hours_source": "https://popsbeef.com/location/portage/",
+    "description": "Regional Italian beef and sausage shop serving Chicago-style sandwiches, burgers, hot dogs, salads and sides. Pickup, delivery and catering are offered.",
+    "profile_review_date": "2026-11-29"
   },
   {
     "id": "pt-13",
     "name": "Schoop's Hamburgers",
     "categories": [
-      "Burgers"
+      "Burgers",
+      "American",
+      "Breakfast & Brunch"
     ],
     "primary_category": "Burgers",
     "address": "3285 Willowcreek Rd, Portage, IN 46368",
     "phone": "219-763-1410",
-    "website": null,
+    "website": "https://www.schoophamburgers.com/",
     "city_slug": "portage",
     "approved": true,
     "is_example": false,
     "featured": false,
     "soup_enabled": false,
-    "verificationStatus": "candidate",
-    "address_source": "https://business.portageinchamber.com/list/ql/restaurants-food-beverages-21"
+    "verificationStatus": "researched",
+    "address_source": "https://business.portageinchamber.com/list/ql/restaurants-food-beverages-21",
+    "menu_url": "https://www.schoophamburgers.com/portage-indiana-menu",
+    "description": "Classic Northwest Indiana diner known for thin, griddled hamburgers, fries and shakes. The Portage location also features breakfast and traditional diner favorites.",
+    "profile_review_date": "2026-11-29"
   },
   {
     "id": "pt-14",
     "name": "Super Scoops Ice Cream",
     "categories": [
-      "Ice Cream"
+      "Ice Cream",
+      "Desserts",
+      "Bakery & Coffee"
     ],
     "primary_category": "Ice Cream",
     "address": "2556 Portage Mall, Portage, IN 46368",
@@ -430,14 +468,26 @@ const portageSeed=[
     "is_example": false,
     "featured": false,
     "soup_enabled": false,
-    "verificationStatus": "candidate",
-    "address_source": "https://business.portageinchamber.com/list/ql/restaurants-food-beverages-21"
+    "verificationStatus": "researched",
+    "address_source": "https://business.portageinchamber.com/list/ql/restaurants-food-beverages-21",
+    "menu_url": "https://order.toasttab.com/online/superscoops",
+    "ordering_url": "https://order.toasttab.com/online/superscoops",
+    "description": "Local ice cream shop featuring scoops, sundaes, shakes, specialty desserts and coffee drinks. The online menu includes dairy-free and vegan shake choices.",
+    "vegan": true,
+    "vegetarian": true,
+    "dietary_options": [
+      "dairy-free"
+    ],
+    "dietary_notes": "Dairy-free and vegan choices appear on the ordering menu; confirm flavors and shared scoop equipment before ordering.",
+    "profile_review_date": "2026-11-29",
+    "dietary_tags_enabled": true
   },
   {
     "id": "pt-15",
     "name": "Teazentea",
     "categories": [
-      "Boba Tea"
+      "Boba Tea",
+      "Desserts"
     ],
     "primary_category": "Boba Tea",
     "address": "6502 US Highway 6, Portage, IN 46368",
@@ -448,32 +498,67 @@ const portageSeed=[
     "is_example": false,
     "featured": false,
     "soup_enabled": false,
-    "verificationStatus": "candidate",
-    "address_source": "https://business.portageinchamber.com/list/ql/restaurants-food-beverages-21"
+    "verificationStatus": "researched",
+    "address_source": "https://business.portageinchamber.com/list/ql/restaurants-food-beverages-21",
+    "menu_url": "https://www.ubereats.com/store/teazentea/-XqnxOPdUO-agPn-axJ3Jw",
+    "ubereats_url": "https://www.ubereats.com/store/teazentea/-XqnxOPdUO-agPn-axJ3Jw",
+    "description": "Bubble tea shop offering milk teas and specialty tea drinks. Choose from the drink menu for a refreshing stop or order through delivery where available.",
+    "profile_review_date": "2026-11-29"
   },
   {
     "id": "pt-16",
     "name": "Texas Corral",
     "categories": [
-      "Steakhouse"
+      "Steakhouse",
+      "American",
+      "Family Dining"
     ],
     "primary_category": "Steakhouse",
     "address": "5880 US Highway 6, Portage, IN 46368",
     "phone": "219-764-7515",
-    "website": null,
+    "website": "https://texascorral.net/",
     "city_slug": "portage",
     "approved": true,
     "is_example": false,
     "featured": false,
     "soup_enabled": false,
-    "verificationStatus": "candidate",
-    "address_source": "https://business.portageinchamber.com/list/ql/restaurants-food-beverages-21"
+    "verificationStatus": "researched",
+    "address_source": "https://business.portageinchamber.com/list/ql/restaurants-food-beverages-21",
+    "ordering_url": "https://order.online/store/272121",
+    "menu_url": "https://order.online/store/272121",
+    "weekly_hours": {
+      "Mon": [
+        "11:00-22:00"
+      ],
+      "Tue": [
+        "11:00-22:00"
+      ],
+      "Wed": [
+        "11:00-22:00"
+      ],
+      "Thu": [
+        "11:00-22:00"
+      ],
+      "Fri": [
+        "11:00-23:00"
+      ],
+      "Sat": [
+        "11:00-23:00"
+      ],
+      "Sun": [
+        "11:00-21:00"
+      ]
+    },
+    "hours_source": "https://texascorral.net/locations.php",
+    "description": "Regional steakhouse serving steaks, ribs, chicken, burgers and hearty American entrées in a Western-themed dining room. Pickup and delivery are offered.",
+    "profile_review_date": "2026-11-29"
   },
   {
     "id": "pt-17",
     "name": "The Social Goat",
     "categories": [
-      "Pub & Bar"
+      "Pub & Bar",
+      "American"
     ],
     "primary_category": "Pub & Bar",
     "address": "2542 Portage Mall, Portage, IN 46368",
@@ -484,8 +569,11 @@ const portageSeed=[
     "is_example": false,
     "featured": false,
     "soup_enabled": false,
-    "verificationStatus": "candidate",
-    "address_source": "https://business.portageinchamber.com/list/ql/restaurants-food-beverages-21"
+    "verificationStatus": "researched",
+    "address_source": "https://business.portageinchamber.com/list/ql/restaurants-food-beverages-21",
+    "menu_url": "https://restaurantguru.com/Clancys-Irish-Pub-Portage-Indiana-2/menu",
+    "description": "Portage Mall neighborhood bar and eatery offering casual pub food, drinks and entertainment. Contact the venue directly for current kitchen hours and events.",
+    "profile_review_date": "2026-11-29"
   },
   {
     "id": "pt-18",
@@ -495,51 +583,92 @@ const portageSeed=[
     ],
     "primary_category": "Mexican",
     "address": "6652 US Highway 6, Portage, IN 46368",
-    "phone": null,
-    "website": null,
+    "phone": "219-850-4458",
+    "website": "https://www.facebook.com/TocayosExpress",
     "city_slug": "portage",
     "approved": true,
     "is_example": false,
     "featured": false,
     "soup_enabled": false,
-    "verificationStatus": "candidate",
-    "address_source": "https://business.portageinchamber.com/list/ql/restaurants-food-beverages-21"
+    "verificationStatus": "researched",
+    "address_source": "https://business.portageinchamber.com/list/ql/restaurants-food-beverages-21",
+    "menu_url": "https://order.toasttab.com/online/tocayos",
+    "ordering_url": "https://order.toasttab.com/online/tocayos",
+    "ubereats_url": "https://www.ubereats.com/store/tocayos/EIrY7QqMW8eMOxnDuSTGcw",
+    "description": "Mexican eatery offering customizable entrées, burritos, quesadillas, appetizers and sides. Online ordering and delivery are available when the restaurant is accepting orders.",
+    "profile_review_date": "2026-11-29"
   },
   {
     "id": "pt-19",
     "name": "Tate's Place",
     "categories": [
-      "Breakfast & Brunch"
+      "Breakfast & Brunch",
+      "Family Dining",
+      "American"
     ],
     "primary_category": "Breakfast & Brunch",
-    "address": null,
+    "address": "3051 Willowcreek Rd, Portage, IN 46368",
     "phone": null,
-    "website": null,
+    "website": "https://www.facebook.com/Tates-Place-107506489269394",
     "city_slug": "portage",
     "approved": true,
     "is_example": false,
     "featured": false,
     "soup_enabled": false,
-    "verificationStatus": "candidate",
-    "address_source": "https://www.restaurantji.com/in/portage/"
+    "verificationStatus": "researched",
+    "address_source": "https://www.restaurantji.com/in/portage/",
+    "menu_url": "https://www.ubereats.com/store/tates-place-portage/nf0YHOabV2KPUE-h2_j5CQ",
+    "ubereats_url": "https://www.ubereats.com/store/tates-place-portage/nf0YHOabV2KPUE-h2_j5CQ",
+    "description": "Neighborhood diner serving breakfast, lunch and American comfort food. Its menu features familiar diner favorites, sandwiches and hearty plates.",
+    "profile_review_date": "2026-11-29"
   },
   {
     "id": "pt-20",
     "name": "Blueberry Hill Pancake House",
     "categories": [
-      "Breakfast & Brunch"
+      "Breakfast & Brunch",
+      "Family Dining"
     ],
     "primary_category": "Breakfast & Brunch",
-    "address": null,
-    "phone": null,
-    "website": null,
+    "address": "2606 Portage Mall, Portage, IN 46368",
+    "phone": "219-850-4592",
+    "website": "https://coverage-11cd6a93370631741f4c6a1553195091.web.ordersave.com/portage",
     "city_slug": "portage",
     "approved": true,
     "is_example": false,
     "featured": false,
     "soup_enabled": false,
-    "verificationStatus": "candidate",
-    "address_source": "https://www.restaurantji.com/in/portage/"
+    "verificationStatus": "researched",
+    "address_source": "https://www.restaurantji.com/in/portage/",
+    "weekly_hours": {
+      "Mon": [
+        "07:00-15:00"
+      ],
+      "Tue": [
+        "07:00-15:00"
+      ],
+      "Wed": [
+        "07:00-15:00"
+      ],
+      "Thu": [
+        "07:00-15:00"
+      ],
+      "Fri": [
+        "07:00-15:00"
+      ],
+      "Sat": [
+        "07:00-15:00"
+      ],
+      "Sun": [
+        "07:00-15:00"
+      ]
+    },
+    "hours_source": "https://coverage-11cd6a93370631741f4c6a1553195091.web.ordersave.com/portage",
+    "ubereats_url": "https://www.ubereats.com/store/blueberry-hill-pancake-house/GpL6dh4WWyyYmJzUj3yHRw",
+    "description": "Breakfast and lunch restaurant at Portage Mall, offering blueberry pancakes, rotating pancake specials, scrambles, classic breakfast plates and a children's menu.",
+    "vegetarian": true,
+    "profile_review_date": "2026-11-29",
+    "dietary_tags_enabled": true
   },
   {
     "id": "pt-21",

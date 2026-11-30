@@ -98,7 +98,8 @@ const portageSeed=[
     },
     "hours_source": "https://bigtimeportage.com/",
     "description": "Family-owned burger and brew restaurant serving handcrafted burgers, sandwiches, house sauces, craft beer and cocktails. Weekly rotating food specials and trivia make it a casual gathering spot.",
-    "profile_review_date": "2026-11-29"
+    "profile_review_date": "2026-11-29",
+    "ordering_url": "https://bigtimeportage.com/"
   },
   {
     "id": "pt-3",
@@ -296,7 +297,8 @@ const portageSeed=[
         "10:00-20:00"
       ]
     },
-    "hours_source": "https://www.google.com/maps/search/?api=1&query=Meraki+Greek+Street+Food+Portage+IN"
+    "hours_source": "https://www.google.com/maps/search/?api=1&query=Meraki+Greek+Street+Food+Portage+IN",
+    "doordash_url": "https://www.doordash.com/store/meraki-272169/"
   },
   {
     "id": "pt-7",
@@ -428,9 +430,9 @@ const portageSeed=[
     "soup_enabled": false,
     "verificationStatus": "researched",
     "address_source": "https://business.portageinchamber.com/list/ql/restaurants-food-beverages-21",
-    "menu_url": "https://pasexpresschickens.com/menu",
+    "menu_url": "https://www.pasexpresschicken.com/",
     "ordering_url": null,
-    "description": "Northwest Indiana chicken spot serving fried chicken, sandwiches, appetizers, sides and hearty dinners. Its Portage location offers takeout and online ordering.",
+    "description": "Local chicken restaurant serving fried chicken dinners, sandwiches, seafood, sides and catering. The published menu also includes soups by the cup, bowl or quart. Call the Portage location to confirm pickup and current soup availability.",
     "profile_review_date": "2026-11-29",
     "weekly_hours": {
       "Mon": [],
@@ -496,8 +498,12 @@ const portageSeed=[
       "Sun": []
     },
     "hours_source": "https://popsbeef.com/location/portage/",
-    "description": "Regional Italian beef and sausage shop serving Chicago-style sandwiches, burgers, hot dogs, salads and sides. Pickup, delivery and catering are offered.",
-    "profile_review_date": "2026-11-29"
+    "description": "Regional Italian beef and sausage shop serving Chicago-style sandwiches, burgers, hot dogs, gyros, salads and sides. The Portage menu also lists soups and chili in individual and quart sizes, grilled cheese and children's meals. Order online through its official DoorDash partner.",
+    "profile_review_date": "2026-11-29",
+    "doordash_url": "https://www.doordash.com/store/pops-italian-beef-%26-sausage-portage-33701261/",
+    "vegetarian": true,
+    "dietary_tags_enabled": true,
+    "dietary_notes": "Grilled cheese and garden salad listed on the official menu; confirm ingredients and shared equipment."
   },
   {
     "id": "pt-13",
@@ -652,7 +658,9 @@ const portageSeed=[
         "11:00-20:00"
       ]
     },
-    "hours_source": "https://maps.roadtrippers.com/us/portage-in/food-drink/teazentea-portage"
+    "hours_source": "https://maps.roadtrippers.com/us/portage-in/food-drink/teazentea-portage",
+    "ordering_url": "https://ec7a66b179d1c8f4b1003de8513237d5d3322b93.web.ordersave.com/portage",
+    "doordash_url": "https://www.doordash.com/en/store/teazentea-portage-28811410/"
   },
   {
     "id": "pt-16",
@@ -888,7 +896,9 @@ const portageSeed=[
     "description": "Breakfast and lunch restaurant at Portage Mall, offering blueberry pancakes, rotating pancake specials, scrambles, classic breakfast plates and a children's menu.",
     "vegetarian": true,
     "profile_review_date": "2026-11-29",
-    "dietary_tags_enabled": true
+    "dietary_tags_enabled": true,
+    "menu_url": "https://coverage-11cd6a93370631741f4c6a1553195091.web.ordersave.com/portage",
+    "ordering_url": "https://coverage-11cd6a93370631741f4c6a1553195091.web.ordersave.com/portage"
   },
   {
     "id": "pt-21",
@@ -1524,7 +1534,9 @@ const portageSeed=[
     "vegetarian": true,
     "dietary_notes": "Official allergen chart available. Ask staff about gluten-free modifications and cross-contact.",
     "profile_review_date": "2026-11-29",
-    "dietary_tags_enabled": true
+    "dietary_tags_enabled": true,
+    "doordash_url": "https://www.doordash.com/store/la-cabana-portage-272198/",
+    "ubereats_url": "https://www.ubereats.com/store/la-cabana-portage/Bq-SGuVmW_CGxSpygCQHcw"
   },
   {
     "id": "pt-34",
@@ -1765,7 +1777,9 @@ const portageSeed=[
     },
     "hours_source": "https://www.mexicolindobarandgrill.com/locations-and-hours",
     "description": "Regional Mexican restaurant and bar offering traditional Mexican entrées, seafood and drinks. The Portage location serves lunch and dinner in a casual setting.",
-    "profile_review_date": "2026-11-29"
+    "profile_review_date": "2026-11-29",
+    "ordering_url": "https://order.online/store/mexico-lindo-mexican-restaurant-bar-and-grill-portage-24913165",
+    "doordash_url": "https://www.doordash.com/store/mexico-lindo-mexican-restaurant-bar-and-grill-portage-24913165/"
   },
   {
     "id": "pt-39",

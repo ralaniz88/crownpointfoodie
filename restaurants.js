@@ -388,8 +388,9 @@ const portageSeed=[
       ]
     },
     "hours_source": "https://www.roxxbar.com/contact-us",
-    "description": "Local bar and grill paired with the Decibels live entertainment venue. Enjoy casual food, drinks, live music and events. The chamber listing indicates regular kitchen menu service during business hours.",
-    "profile_review_date": "2026-11-29"
+    "description": "Portage Mall sports bar and live entertainment venue with burgers, sandwiches, drinks and regular kitchen service. Weekend breakfast is also offered, and the attached Decibels venue hosts live music and other events.",
+    "profile_review_date": "2026-11-29",
+    "menu_url": "https://www.roxxbar.com/food-menu"
   },
   {
     "id": "pt-10",
@@ -1111,7 +1112,7 @@ const portageSeed=[
     "primary_category": "Healthy",
     "address": "6455 US-6, Portage, IN 46368",
     "phone": "219-254-2398",
-    "website": null,
+    "website": "https://www.facebook.com/powernutritionportage/",
     "city_slug": "portage",
     "approved": true,
     "is_example": false,
@@ -1144,7 +1145,8 @@ const portageSeed=[
     },
     "hours_source": "https://www.google.com/maps/search/?api=1&query=Power+Nutrition+6455+US-6+Portage+IN",
     "description": "Neighborhood nutrition shop specializing in protein shakes, smoothies and energy teas with a range of flavors. A grab-and-go option for a morning drink or post-workout refreshment.",
-    "profile_review_date": "2026-11-29"
+    "profile_review_date": "2026-11-29",
+    "menu_url": "https://restaurantguru.com/Power-Nutrition-Portage-Indiana/menu"
   },
   {
     "id": "pt-26",

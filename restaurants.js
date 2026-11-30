@@ -1201,7 +1201,7 @@ const portageSeed=[
     "soup_enabled": false,
     "verificationStatus": "researched",
     "address_source": "https://rosewoodfamilyrestaurants.com/portage/",
-    "menu_url": "https://rosewoodfamilyrestaurants.com/portage/",
+    "menu_url": "https://rosewoodfamilyrestaurants.com/south-haven-menu/",
     "weekly_hours": {
       "Mon": [
         "05:30-21:00"
@@ -1225,12 +1225,14 @@ const portageSeed=[
         "05:30-21:00"
       ]
     },
-    "hours_source": "https://rosewoodfamilyrestaurants.com/portage/",
+    "hours_source": "https://rosewoodfamilyrestaurants.com/locations/",
     "description": "Longstanding family restaurant in nearby South Haven serving breakfast, lunch and dinner. The menu includes American comfort food, appetizers and classic diner selections. Call the restaurant for pickup or local delivery.",
     "vegetarian": true,
     "dietary_notes": "Broccoli and cheese potato skins are among the published menu options. Confirm ingredients for other dietary needs.",
     "profile_review_date": "2026-11-29",
-    "dietary_tags_enabled": true
+    "dietary_tags_enabled": true,
+    "hours_notice": "Delivery available 8 AM–8 PM; call to order.",
+    "neighborhood": "South Haven"
   },
   {
     "id": "pt-27",
@@ -2004,6 +2006,95 @@ const portageSeed=[
     "vegetarian": true,
     "profile_review_date": "2026-11-29",
     "dietary_tags_enabled": true
+  },
+  {
+    "city_slug": "portage",
+    "neighborhood": "South Haven",
+    "approved": true,
+    "is_example": false,
+    "featured": false,
+    "soup_enabled": false,
+    "verificationStatus": "researched",
+    "profile_review_date": "2026-11-29",
+    "id": "pt-43",
+    "name": "Fajita Grill Family Restaurant & Cantina",
+    "address": "385 W US Highway 6, Valparaiso, IN 46385",
+    "phone": "219-734-6936",
+    "categories": [
+      "Mexican",
+      "Family Dining"
+    ],
+    "primary_category": "Mexican",
+    "menu_url": "https://www.restaurantji.com/in/valparaiso/fajita-grill-/#menu",
+    "weekly_hours": {
+      "Mon": [
+        "11:00-20:00"
+      ],
+      "Tue": [
+        "11:00-20:00"
+      ],
+      "Wed": [],
+      "Thu": [
+        "11:00-20:00"
+      ],
+      "Fri": [
+        "11:00-21:00"
+      ],
+      "Sat": [
+        "11:00-21:00"
+      ],
+      "Sun": [
+        "11:00-20:00"
+      ]
+    },
+    "hours_source": "https://www.restaurantji.com/in/valparaiso/fajita-grill-/",
+    "description": "Family-run Mexican restaurant and cantina in South Haven serving fajitas, tacos, burritos, enchiladas and traditional Mexican entrées. Offers a casual dining setting, children's menu and takeout. Call ahead for orders or dietary questions."
+  },
+  {
+    "city_slug": "portage",
+    "neighborhood": "South Haven",
+    "approved": true,
+    "is_example": false,
+    "featured": false,
+    "soup_enabled": false,
+    "verificationStatus": "researched",
+    "profile_review_date": "2026-11-29",
+    "id": "pt-44",
+    "name": "Santini's Pizza Restaurant",
+    "address": "390 W US Highway 6 Suite G, Valparaiso, IN 46385",
+    "phone": "219-762-2113",
+    "categories": [
+      "Pizza",
+      "Italian",
+      "Chicken"
+    ],
+    "primary_category": "Pizza",
+    "website": "https://santinisportage.com/",
+    "menu_url": "https://santinisportage.com/menu/",
+    "weekly_hours": {
+      "Mon": [
+        "16:00-21:00"
+      ],
+      "Tue": [
+        "16:00-21:00"
+      ],
+      "Wed": [],
+      "Thu": [
+        "16:00-21:00"
+      ],
+      "Fri": [
+        "11:00-21:00"
+      ],
+      "Sat": [
+        "11:00-21:00"
+      ],
+      "Sun": [
+        "11:00-20:00"
+      ]
+    },
+    "hours_source": "https://santinisportage.com/",
+    "hours_notice": "Dine-in Fri–Mon; carryout and delivery six days a week. Call to order.",
+    "description": "A Northwest Indiana pizzeria with roots dating to 1948, serving thin-crust pizza, house-roasted Italian beef, fried chicken, pasta, homemade soups and appetizers. Offers carryout, delivery and catering, with dine-in on selected days."
   }
 ];
 const crownPointSeed=portageSeed;

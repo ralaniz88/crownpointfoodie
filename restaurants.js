@@ -345,52 +345,6 @@ const portageSeed=[
     "hours_notice": "Bar hours; kitchen hours may differ."
   },
   {
-    "id": "pt-8",
-    "name": "Nutrition Kitchen",
-    "categories": [
-      "Healthy",
-      "Sandwiches & Subs"
-    ],
-    "primary_category": "Healthy",
-    "address": "3100 Willowcreek Rd, Portage, IN 46368",
-    "phone": "219-762-9622",
-    "website": "https://ymcaofportage.org/programs/wellness/nutrition-kitchen/",
-    "city_slug": "portage",
-    "approved": true,
-    "is_example": false,
-    "featured": false,
-    "soup_enabled": false,
-    "verificationStatus": "researched",
-    "address_source": "https://business.portageinchamber.com/list/ql/restaurants-food-beverages-21",
-    "weekly_hours": {
-      "Mon": [
-        "08:30-13:30",
-        "15:00-18:00"
-      ],
-      "Tue": [
-        "08:30-13:30",
-        "15:00-18:00"
-      ],
-      "Wed": [
-        "08:30-13:30",
-        "15:00-18:00"
-      ],
-      "Thu": [
-        "08:30-13:30",
-        "15:00-18:00"
-      ],
-      "Fri": [
-        "08:30-13:30",
-        "15:00-18:00"
-      ],
-      "Sat": [],
-      "Sun": []
-    },
-    "hours_source": "https://ymcaofportage.org/programs/wellness/nutrition-kitchen/",
-    "description": "Located inside the Portage Township YMCA and open to the public, Nutrition Kitchen serves shakes, soups, wraps and salads. Call ahead for pickup; nutrition programming is also offered.",
-    "profile_review_date": "2026-11-29"
-  },
-  {
     "id": "pt-9",
     "name": "On the Roxx / Decibels",
     "categories": [

@@ -672,57 +672,156 @@ const portageSeed=[
   },
   {
     "id": "pt-21",
-    "name": "Fuji Japanese Restaurant",
+    "name": "Fuji Sushi Japanese Restaurant",
     "categories": [
       "Japanese & Sushi"
     ],
     "primary_category": "Japanese & Sushi",
     "address": "5942 US Highway 6, Portage, IN 46368",
-    "phone": null,
-    "website": null,
+    "phone": "219-763-4131",
+    "website": "https://www.fujisushiportage.com/",
     "city_slug": "portage",
     "approved": true,
     "is_example": false,
     "featured": false,
     "soup_enabled": false,
-    "verificationStatus": "candidate",
-    "address_source": "https://www.restaurantji.com/in/portage/"
+    "verificationStatus": "researched",
+    "address_source": "https://www.fujisushiportage.com/",
+    "menu_url": "https://www.fujisushiportage.com/tci88v5e/restaurant/order-online",
+    "ordering_url": "https://www.fujisushiportage.com/tci88v5e/restaurant/order-online",
+    "doordash_url": "https://www.doordash.com/store/fuji-976000",
+    "ubereats_url": "https://www.ubereats.com/store/fuji-5942-us-highway-6/WwhvmEO-XrOXhYYHKtlhtA",
+    "weekly_hours": {
+      "Mon": [],
+      "Tue": [
+        "11:00-21:00"
+      ],
+      "Wed": [
+        "11:00-21:00"
+      ],
+      "Thu": [
+        "11:00-21:00"
+      ],
+      "Fri": [
+        "11:00-22:00"
+      ],
+      "Sat": [
+        "12:00-22:00"
+      ],
+      "Sun": [
+        "12:30-21:00"
+      ]
+    },
+    "hours_source": "https://www.fujisushiportage.com/",
+    "description": "Japanese restaurant offering sushi, sashimi, vegetable rolls, teriyaki, tempura and noodle dishes. Its online menu makes ordering pickup or delivery convenient, with choices ranging from simple rolls to specialty sushi platters.",
+    "vegetarian": true,
+    "vegan": true,
+    "dietary_notes": "Vegetable roll ingredients listed include avocado, pickled radish, tofu, carrot, cucumber and asparagus. Confirm seasonings and sauces for vegan orders; published hours are takeout hours.",
+    "profile_review_date": "2026-11-29",
+    "dietary_tags_enabled": true
   },
   {
     "id": "pt-22",
     "name": "Marina Shores Yacht Club",
     "categories": [
-      "American"
+      "American",
+      "Burgers",
+      "Pizza",
+      "Japanese & Sushi"
     ],
     "primary_category": "American",
-    "address": null,
-    "phone": null,
-    "website": null,
+    "address": "5987 Dune Harbor Drive, Portage, IN 46368",
+    "phone": "219-841-9113",
+    "website": "https://marinashoresyachtclub.com/",
     "city_slug": "portage",
     "approved": true,
     "is_example": false,
     "featured": false,
     "soup_enabled": false,
-    "verificationStatus": "candidate",
-    "address_source": "https://www.restaurantji.com/in/portage/"
+    "verificationStatus": "researched",
+    "address_source": "https://marinashoresyachtclub.com/",
+    "menu_url": "https://marinashoresyachtclub.com/steak-dinner-menu-portage-indiana",
+    "doordash_url": "https://www.doordash.com/store/marina-shores-yacht-club-portage-26205266/",
+    "weekly_hours": {
+      "Mon": [
+        "17:00-21:00"
+      ],
+      "Tue": [],
+      "Wed": [
+        "17:00-21:00"
+      ],
+      "Thu": [
+        "16:00-21:00"
+      ],
+      "Fri": [
+        "12:00-00:00"
+      ],
+      "Sat": [
+        "12:00-23:00"
+      ],
+      "Sun": [
+        "12:00-20:00"
+      ]
+    },
+    "hours_source": "https://marinashoresyachtclub.com/#hours",
+    "description": "Waterfront dining open to the public at Marina Shores. The menu features smash burgers, pizza, wings, sushi and house-made cheesecake, with a patio and access for visiting boaters. Enjoy a casual meal overlooking the marina.",
+    "vegetarian": true,
+    "dietary_notes": "Cheese pizza appears on delivery menu. Confirm other dietary requests with staff. Restaurant and marina websites list different hours; call ahead.",
+    "profile_review_date": "2026-11-29",
+    "dietary_tags_enabled": true
   },
   {
     "id": "pt-23",
     "name": "Teatery",
     "categories": [
-      "Boba Tea"
+      "Boba Tea",
+      "Desserts",
+      "Bakery & Coffee"
     ],
     "primary_category": "Boba Tea",
-    "address": null,
-    "phone": null,
-    "website": null,
+    "address": "2531 Willowcreek Rd, Portage, IN 46368",
+    "phone": "219-841-9175",
+    "website": "https://www.teatery.us/",
     "city_slug": "portage",
     "approved": true,
     "is_example": false,
     "featured": false,
     "soup_enabled": false,
-    "verificationStatus": "candidate",
-    "address_source": "https://www.restaurantji.com/in/portage/"
+    "verificationStatus": "researched",
+    "address_source": "https://www.teatery.us/",
+    "menu_url": "https://order.online/store/teatery-portage-2705085",
+    "ordering_url": "https://order.online/store/teatery-portage-2705085",
+    "doordash_url": "https://www.doordash.com/store/2705085/",
+    "ubereats_url": "https://www.ubereats.com/store/teatery/YcKcgZpXUPaGIb2RWtaE-w",
+    "weekly_hours": {
+      "Mon": [
+        "11:00-20:00"
+      ],
+      "Tue": [
+        "11:00-20:00"
+      ],
+      "Wed": [
+        "11:00-20:00"
+      ],
+      "Thu": [
+        "11:00-20:00"
+      ],
+      "Fri": [
+        "11:00-20:00"
+      ],
+      "Sat": [
+        "11:00-20:00"
+      ],
+      "Sun": [
+        "11:00-20:00"
+      ]
+    },
+    "hours_source": "https://www.google.com/maps/search/?api=1&query=Teatery+2531+Willowcreek+Portage+IN",
+    "description": "Portage bubble tea café serving milk teas, fruit teas, smoothies, bubble waffles, ice cream and other desserts. Choose from colorful specialty drinks and a variety of boba toppings for a quick refreshment or sweet treat.",
+    "vegetarian": true,
+    "dietary_notes": "Fruit teas and macarons may offer additional dietary choices; confirm ingredients, toppings and shared preparation before ordering.",
+    "profile_review_date": "2026-11-29",
+    "dietary_tags_enabled": true
   },
   {
     "id": "pt-24",
@@ -732,51 +831,140 @@ const portageSeed=[
     ],
     "primary_category": "Chinese & Asian",
     "address": "6214 US Highway 6, Portage, IN 46368",
-    "phone": null,
-    "website": null,
+    "phone": "219-764-3288",
+    "website": "https://www.beijingportage.com/",
     "city_slug": "portage",
     "approved": true,
     "is_example": false,
     "featured": false,
     "soup_enabled": false,
-    "verificationStatus": "candidate",
-    "address_source": "https://www.restaurantji.com/in/portage/"
+    "verificationStatus": "researched",
+    "address_source": "https://www.beijingportage.com/menus",
+    "menu_url": "https://www.beijingportage.com/menus",
+    "ordering_url": "https://www.slickmenus.com/restaurants/beijing-chinese-restaurant-portage-in?utm_medium=menu&utm_source=website",
+    "ubereats_url": "https://www.ubereats.com/store/beijing-chinese/2CtHu7QRVNWvXwg7no-cvg",
+    "weekly_hours": {
+      "Mon": [],
+      "Tue": [
+        "11:00-21:30"
+      ],
+      "Wed": [
+        "11:00-21:30"
+      ],
+      "Thu": [
+        "11:00-21:30"
+      ],
+      "Fri": [
+        "11:00-21:30"
+      ],
+      "Sat": [
+        "11:00-21:30"
+      ],
+      "Sun": [
+        "12:00-21:00"
+      ]
+    },
+    "hours_source": "https://www.beijingportage.com/menus",
+    "description": "Local Chinese takeout restaurant on US Highway 6 offering familiar Chinese entrées, rice and noodle dishes, spring rolls and vegetable selections. Order ahead through its website for a convenient meal.",
+    "vegetarian": true,
+    "dietary_notes": "Vegetarian selections appear in the menu. Confirm sauces, stocks and shared cooking equipment for vegan or gluten-free orders.",
+    "profile_review_date": "2026-11-29",
+    "dietary_tags_enabled": true
   },
   {
     "id": "pt-25",
     "name": "Power Nutrition",
     "categories": [
-      "Healthy"
+      "Healthy",
+      "Juice & Smoothies"
     ],
     "primary_category": "Healthy",
-    "address": null,
-    "phone": null,
+    "address": "6455 US-6, Portage, IN 46368",
+    "phone": "219-254-2398",
     "website": null,
     "city_slug": "portage",
     "approved": true,
     "is_example": false,
     "featured": false,
     "soup_enabled": false,
-    "verificationStatus": "candidate",
-    "address_source": "https://www.restaurantji.com/in/portage/"
+    "verificationStatus": "researched",
+    "address_source": "https://www.restaurantji.com/in/portage/power-nutrition-/",
+    "weekly_hours": {
+      "Mon": [
+        "06:00-19:00"
+      ],
+      "Tue": [
+        "06:00-19:00"
+      ],
+      "Wed": [
+        "06:00-19:00"
+      ],
+      "Thu": [
+        "06:00-19:00"
+      ],
+      "Fri": [
+        "06:00-19:00"
+      ],
+      "Sat": [
+        "07:30-15:00"
+      ],
+      "Sun": [
+        "08:00-15:00"
+      ]
+    },
+    "hours_source": "https://www.google.com/maps/search/?api=1&query=Power+Nutrition+6455+US-6+Portage+IN",
+    "description": "Neighborhood nutrition shop specializing in protein shakes, smoothies and energy teas with a range of flavors. A grab-and-go option for a morning drink or post-workout refreshment.",
+    "profile_review_date": "2026-11-29"
   },
   {
     "id": "pt-26",
     "name": "Rosewood Family Restaurant",
     "categories": [
-      "Family Dining"
+      "Family Dining",
+      "Breakfast & Brunch",
+      "American"
     ],
     "primary_category": "Family Dining",
-    "address": null,
-    "phone": null,
-    "website": null,
+    "address": "367 W US Highway 6, Valparaiso, IN 46385",
+    "phone": "219-763-2282",
+    "website": "https://rosewoodfamilyrestaurants.com/",
     "city_slug": "portage",
     "approved": true,
     "is_example": false,
     "featured": false,
     "soup_enabled": false,
-    "verificationStatus": "candidate",
-    "address_source": "https://www.restaurantji.com/in/portage/"
+    "verificationStatus": "researched",
+    "address_source": "https://rosewoodfamilyrestaurants.com/portage/",
+    "menu_url": "https://rosewoodfamilyrestaurants.com/portage/",
+    "weekly_hours": {
+      "Mon": [
+        "05:30-21:00"
+      ],
+      "Tue": [
+        "05:30-21:00"
+      ],
+      "Wed": [
+        "05:30-21:00"
+      ],
+      "Thu": [
+        "05:30-21:00"
+      ],
+      "Fri": [
+        "05:30-21:00"
+      ],
+      "Sat": [
+        "05:30-21:00"
+      ],
+      "Sun": [
+        "05:30-21:00"
+      ]
+    },
+    "hours_source": "https://rosewoodfamilyrestaurants.com/portage/",
+    "description": "Longstanding family restaurant in nearby South Haven serving breakfast, lunch and dinner. The menu includes American comfort food, appetizers and classic diner selections. Call the restaurant for pickup or local delivery.",
+    "vegetarian": true,
+    "dietary_notes": "Broccoli and cheese potato skins are among the published menu options. Confirm ingredients for other dietary needs.",
+    "profile_review_date": "2026-11-29",
+    "dietary_tags_enabled": true
   },
   {
     "id": "pt-27",
@@ -785,70 +973,195 @@ const portageSeed=[
       "Pub & Bar"
     ],
     "primary_category": "Pub & Bar",
-    "address": null,
-    "phone": null,
+    "address": "2596 Portage Mall, Portage, IN 46368",
+    "phone": "219-762-5812",
     "website": null,
     "city_slug": "portage",
     "approved": true,
     "is_example": false,
     "featured": false,
     "soup_enabled": false,
-    "verificationStatus": "candidate",
-    "address_source": "https://www.restaurantji.com/in/portage/"
+    "verificationStatus": "researched",
+    "address_source": "https://www.restaurantji.com/in/portage/stonequarry-lounge-/",
+    "menu_url": "https://www.restaurantji.com/in/portage/stonequarry-lounge-/",
+    "weekly_hours": {
+      "Mon": [
+        "07:00-00:00"
+      ],
+      "Tue": [
+        "07:00-00:00"
+      ],
+      "Wed": [
+        "07:00-00:00"
+      ],
+      "Thu": [
+        "07:00-00:00"
+      ],
+      "Fri": [
+        "07:00-00:00"
+      ],
+      "Sat": [
+        "07:00-01:30"
+      ],
+      "Sun": [
+        "07:00-22:00"
+      ]
+    },
+    "hours_source": "https://www.restaurantji.com/in/portage/stonequarry-lounge-/",
+    "description": "Traditional neighborhood lounge at Portage Mall with casual bar food, drinks and a Friday fish fry. Its relaxed setting offers a place to catch up with friends over a meal.",
+    "profile_review_date": "2026-11-29"
   },
   {
     "id": "pt-28",
-    "name": "Shenanigans",
+    "name": "Shenanigans Grill & Pub",
     "categories": [
-      "Pub & Bar"
+      "Pub & Bar",
+      "American",
+      "Burgers"
     ],
     "primary_category": "Pub & Bar",
-    "address": null,
-    "phone": null,
-    "website": null,
+    "address": "6121 Melton Rd, Portage, IN 46368",
+    "phone": "219-762-0509",
+    "website": "https://linktr.ee/shenanigans219",
     "city_slug": "portage",
     "approved": true,
     "is_example": false,
     "featured": false,
     "soup_enabled": false,
-    "verificationStatus": "candidate",
-    "address_source": "https://www.restaurantji.com/in/portage/"
+    "verificationStatus": "researched",
+    "address_source": "https://order.toasttab.com/online/shenanigans-pub-6121-melton-rd",
+    "menu_url": "https://order.toasttab.com/online/shenanigans-pub-6121-melton-rd",
+    "ordering_url": "https://order.toasttab.com/online/shenanigans-pub-6121-melton-rd",
+    "weekly_hours": {
+      "Mon": [
+        "15:00-00:00"
+      ],
+      "Tue": [
+        "15:00-00:00"
+      ],
+      "Wed": [
+        "15:00-00:00"
+      ],
+      "Thu": [
+        "15:00-00:00"
+      ],
+      "Fri": [
+        "12:00-03:00"
+      ],
+      "Sat": [
+        "12:00-03:00"
+      ],
+      "Sun": [
+        "12:00-01:00"
+      ]
+    },
+    "hours_source": "https://www.restaurantji.com/in/portage/shenanigans-/",
+    "description": "Local grill and pub offering wings, burgers, quesadillas, sandwiches and daily specials. The venue hosts entertainment and provides online pickup and delivery ordering through Toast.",
+    "vegetarian": true,
+    "dietary_notes": "Cheese quesadillas are listed; verify preparation and ingredients with staff. Kitchen hours may differ from pub hours.",
+    "profile_review_date": "2026-11-29",
+    "dietary_tags_enabled": true
   },
   {
     "id": "pt-29",
     "name": "J & J's Pizza Shack",
     "categories": [
-      "Pizza"
+      "Pizza",
+      "Italian"
     ],
     "primary_category": "Pizza",
     "address": "6275 Central Ave, Portage, IN 46368",
     "phone": "219-763-6767",
-    "website": "https://jjspizzashack.com",
+    "website": "https://jjspizzashack.com/",
     "city_slug": "portage",
     "approved": true,
     "is_example": false,
     "featured": false,
     "soup_enabled": false,
-    "verificationStatus": "candidate",
-    "address_source": "https://www.restaurantji.com/in/portage/"
+    "verificationStatus": "researched",
+    "address_source": "https://jjspizzashack.com/locations/",
+    "menu_url": "https://jjspizzashack.com/our-menu/",
+    "weekly_hours": {
+      "Mon": [
+        "11:00-00:00"
+      ],
+      "Tue": [
+        "11:00-00:00"
+      ],
+      "Wed": [
+        "11:00-00:00"
+      ],
+      "Thu": [
+        "11:00-00:00"
+      ],
+      "Fri": [
+        "11:00-01:00"
+      ],
+      "Sat": [
+        "11:00-01:00"
+      ],
+      "Sun": [
+        "11:00-00:00"
+      ]
+    },
+    "hours_source": "https://www.restaurantji.com/in/portage/j-and-js-pizza-shack-/",
+    "description": "Regional pizzeria serving handcrafted thin-crust and stuffed pizzas, wings, sandwiches, pasta and sides. The Portage location takes orders by phone for pickup and delivery.",
+    "vegetarian": true,
+    "dietary_notes": "Cheese and vegetable-topped pizzas available; confirm crust ingredients and preparation for specific dietary needs.",
+    "profile_review_date": "2026-11-29",
+    "dietary_tags_enabled": true
   },
   {
     "id": "pt-30",
     "name": "El Pueblo Mexican Restaurant",
     "categories": [
-      "Mexican"
+      "Mexican",
+      "Family Dining"
     ],
     "primary_category": "Mexican",
-    "address": null,
-    "phone": null,
-    "website": "https://elpuebloportageindiana.com",
+    "address": "5350 US Highway 6, Portage, IN 46368",
+    "phone": "219-764-8226",
+    "website": "https://elpuebloportageindiana.com/",
     "city_slug": "portage",
     "approved": true,
     "is_example": false,
     "featured": false,
     "soup_enabled": false,
-    "verificationStatus": "candidate",
-    "address_source": "https://www.restaurantji.com/in/portage/"
+    "verificationStatus": "researched",
+    "address_source": "https://elpuebloportageindiana.com/",
+    "menu_url": "https://elpuebloportageindiana.com/menu",
+    "ordering_url": "https://elpuebloportageindiana.com/order",
+    "doordash_url": "https://www.doordash.com/store/el-pueblo-portage-51836485/",
+    "ubereats_url": "https://www.ubereats.com/store/el-pueblo-mexican-restaurant-5350-us-6/NHzUZ1hsU7O_7P5bPcnCFw",
+    "weekly_hours": {
+      "Mon": [
+        "11:00-22:00"
+      ],
+      "Tue": [
+        "11:00-22:00"
+      ],
+      "Wed": [
+        "11:00-22:00"
+      ],
+      "Thu": [
+        "11:00-22:00"
+      ],
+      "Fri": [
+        "11:00-22:30"
+      ],
+      "Sat": [
+        "11:00-22:30"
+      ],
+      "Sun": [
+        "11:00-22:00"
+      ]
+    },
+    "hours_source": "https://restaurantguru.com/El-Pueblo-Portage-Indiana",
+    "description": "Family-style Mexican restaurant with fajitas, tacos, enchiladas, burritos, lunch specials and a dedicated vegetarian menu. Enjoy dine-in service or order pickup, delivery or catering through its online menu.",
+    "vegetarian": true,
+    "dietary_notes": "Dedicated vegetarian combinations, fajitas, quesadillas and burritos are listed. Confirm vegan modifications and gluten-free preparation directly with staff.",
+    "profile_review_date": "2026-11-29",
+    "dietary_tags_enabled": true
   },
   {
     "id": "pt-31",

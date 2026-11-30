@@ -1,64 +1,760 @@
-// Starter records from the existing development deployment; not independently verified.
-const restaurants = [
-["Coppolillo’s Italian Steakhouse","Steakhouse / Italian","https://coppolillos.com/locations/crown-point/"],["Radius","American / Burgers","https://radiuscrownpoint.com/"],["Main Street Cafe","Breakfast / Café","https://mainstreetcafecp.com/"],["Tavern on Main","American","https://tavernonmaincp.com/"],["Lucrezia Café","Italian","https://lucreziacafe.com/"],["One13North","American","https://one13north.com/"],["Provecho Latin Provisions","Latin"],["Ricochet Tacos","Mexican"],["Prime Steakhouse","Steakhouse"],["Culinary Misfits","American"],["Square Roots","American"],["Crown Brewing","Brewery"],["Carriage Court Pizza","Pizza"],["White Hawk Country Club","American"],["Lincoln Carryouts","Sandwiches"],["Bombers BBQ","BBQ"],["Gelsosomo’s Pizzeria","Pizza"],["Tomato Bar Pizza Bakery","Pizza"],["Battista’s Artisan Pizzeria","Pizza"],["Koi Asian Bistro","Asian"],["Umi Sushi and Lounge","Asian"],["Twelve Islands","Greek"],["Station 21 American Grill","American"],["Off Square Brewing","Brewery"],["Sip Coffee House","Breakfast / Café"],["Cafe Fresco","Breakfast / Café"],["Smalltown Coffee Company","Breakfast / Café"],["Green is Good by Kate","Healthy"],["Steamwhistle Coffee Roasters","Breakfast / Café"],["Three Monkeys Pub","American"]
-].map(([name,cuisine,website],i)=>({id:'cp-'+(i+1),name,categories:cuisine.split(' / ').map(c=>({'Breakfast':'Breakfast & Brunch','Café':'Bakery & Coffee','Asian':'Chinese & Asian','Sandwiches':'Sandwiches & Subs','Brewery':'Pub & Bar','Latin':'Latin American'}[c]||c)),website:website||null,city:'Crown Point',approved:true,is_example:false,featured:false,soup_enabled:false,verificationStatus:'pending'}));
-// Locally researched additions; business details remain subject to confirmation.
-const additions=[["Azucar",["Desserts","Ice Cream"],null,"105 N Main St","https://www.restaurantji.com/in/crown-point/azucar-/"],["Beck’s Crown Bakery",["Bakery & Coffee","Desserts"],"https://www.beckscrownbakery.com/","1918 N Main St","https://www.beckscrownbakery.com/qa.html"],["Back in Time Donuts & Creamery",["Desserts","Bakery & Coffee","Ice Cream"],null,"106 N Main St","https://www.youtube.com/watch?v=V5rank6AT3g"],["Parlor Doughnuts",["Bakery & Coffee","Desserts"],"https://www.parlordoughnuts.com/shops/crown-point-in","10537 Broadway","https://visitindiana.in.gov/listing/parlor-doughnuts-crown-point/20054/"],["Sundae Funday",["Desserts","Ice Cream"],null,"928 S Court St","https://www.southshorecva.com/blog/post/delectable-desserts-along-the-south-shore/"],["Mr. CheezyCakes Dessert and Snack Bar",["Desserts"],null,"13 N Court St","https://www.livenwi.com/discover-219"],["Jax’s Crown Town Grill",["American","Polish","Desserts","Ice Cream"],"https://www.jaxscrowntown.com/","107 N Main St","https://www.jaxscrowntown.com/"],["Ramen District",["Japanese & Sushi","Boba Tea"],"https://ramendistrict.com/","1 Court House Square","https://merakihg.com/ramen-district"],["Bedarra Bar",["Pub & Bar","American"],"https://bedarrabar.com/","419 N Grant St","https://bedarrabar.com/contact-us"]];
-for(const [name,categories,website,address,source] of additions){restaurants.push({id:'cp-local-'+name.toLowerCase().replace(/[^a-z0-9]+/g,'-'),name,categories,primary_category:categories[0],website,address:address+', Crown Point, IN 46307',address_source:source,city:'Crown Point',approved:true,is_example:false,featured:false,soup_enabled:false,verificationStatus:'web-researched'});}
-const updates={'Cafe Fresco':{categories:['Bakery & Coffee','Boba Tea','Desserts'],website:'https://cafe-fresco.ueniweb.com/',address:'1 N Court St, Crown Point, IN 46307'},'Sip Coffee House':{website:'https://www.sipcoffeehousecafe.com/',address:'11 N Court St, Crown Point, IN 46307'},'Smalltown Coffee Company':{website:'https://www.smalltown.coffee/'},'Radius':{website:'https://radiusvalpo.com/locations/crown-point/'}};
-for(const r of restaurants)if(updates[r.name])Object.assign(r,updates[r.name]);
-restaurants.push({id:'cp-local-beggars-pizza',name:'Beggars Pizza',categories:['Pizza'],primary_category:'Pizza',city:'Crown Point',approved:true,is_example:false,featured:false,soup_enabled:false});
-const researchedProfiles={"Beggars Pizza":{"address":"1640 E Summit St, Crown Point, IN 46307","website":"https://www.beggarspizza.com/locations/crown-point","phone":"219-226-9999","ordering_url":"https://order.beggarspizza.com/","menu_url":"https://www.beggarspizza.com/locations/crown-point","weekly_hours":{"Mon":["11:00-20:00"],"Tue":["11:00-20:00"],"Wed":["11:00-20:00"],"Thu":["11:00-20:00"],"Fri":["11:00-21:00"],"Sat":["11:00-21:00"],"Sun":["12:00-20:00"]},"description":"Pizzeria with dine-in, carryout, catering, banquet rooms and pizza by the slice."},"Radius":{"address":"116 N Main St, Crown Point, IN 46307","phone":"219-213-2160","weekly_hours":{"Mon":["11:00-21:00"],"Tue":["11:00-21:00"],"Wed":["11:00-21:00"],"Thu":["11:00-21:00"],"Fri":["11:00-22:00"],"Sat":["11:00-22:00"],"Sun":["11:00-21:00"]},"menu_url":"https://radiusvalpo.com/locations/crown-point/","description":"Modern American dining, burgers, cocktails and live entertainment on the Square."},"Coppolillo’s Italian Steakhouse":{"address":"1570 E Summit St, Crown Point, IN 46307","phone":"219-265-6768","weekly_hours":{"Mon":["15:00-22:00"],"Tue":["15:00-22:00"],"Wed":["15:00-22:00"],"Thu":["15:00-22:00"],"Fri":["15:00-23:00"],"Sat":["15:00-23:00"],"Sun":["11:00-22:00"]},"ordering_url":"https://toast.app/r/coppos-crown-point/order","menu_url":"https://toast.app/r/coppos-crown-point/order"},"Main Street Cafe":{"address":"111 N Main St, Crown Point, IN 46307","phone":"219-663-7466","weekly_hours":{"Mon":["07:00-15:00"],"Tue":["07:00-15:00"],"Wed":["07:00-15:00"],"Thu":["07:00-20:00"],"Fri":["07:00-20:00"],"Sat":["07:00-20:00"],"Sun":["07:00-15:00"]},"ordering_url":"https://order.toasttab.com/online/main-street-cafe-111-n-main-st","menu_url":"https://order.toasttab.com/online/main-street-cafe-111-n-main-st","description":"Family diner serving breakfast all day, lunch and dinner on select evenings. Address direction needs confirmation: official website and ordering page disagree."},"Tavern on Main":{"address":"136 S Main St, Crown Point, IN 46307","phone":"219-779-9377","weekly_hours":{"Mon":["11:00-00:00"],"Tue":["11:00-00:00"],"Wed":["11:00-00:00"],"Thu":["11:00-00:00"],"Fri":["11:00-02:00"],"Sat":["11:00-02:00"],"Sun":["11:00-00:00"]},"description":"21+ gastropub. Kitchen closes earlier than the bar: 9 PM Sunday, 10 PM Monday–Thursday, 11 PM Friday–Saturday.","menu_url":"https://tavernonmaincp.com/"},"Lucrezia Café":{"address":"302 S Main St, Crown Point, IN 46307","website":"https://lucreziacafe.com/","menu_url":"https://lucreziacafe.com/"},"One13North":{"address":"113 N Main St, Crown Point, IN 46307","phone":"219-663-0303"},"Provecho Latin Provisions":{"address":"110 S Main St, Crown Point, IN 46307","phone":"219-663-0050","website":"https://provechocp.com/","menu_url":"https://provechocp.com/menu","ordering_url":"https://provechocp.com/order","vegetarian":true},"Culinary Misfits":{"address":"208 S Main St, Crown Point, IN 46307"},"Square Roots":{"address":"108 N Main St, Crown Point, IN 46307","website":"https://squarerootscp.com/"},"White Hawk Country Club":{"address":"1001 White Hawk Dr, Crown Point, IN 46307"},"Lincoln Carryouts":{"address":"1203 N Main St, Crown Point, IN 46307"},"Bombers BBQ":{"address":"35 W 112th Ave, Crown Point, IN 46307","website":"https://bombersbbq.com/","menu_url":"https://bombersbbq.com/menus"},"Gelsosomo’s Pizzeria":{"address":"11319 Broadway, Crown Point, IN 46307","website":"https://www.gelscrownpoint.com/","phone":"219-662-2828","ordering_url":"https://order.toasttab.com/online/gelsosomos-pizzeria","menu_url":"https://order.toasttab.com/online/gelsosomos-pizzeria","weekly_hours":{"Mon":["11:00-21:00"],"Tue":["11:00-21:00"],"Wed":["11:00-21:00"],"Thu":["11:00-21:00"],"Fri":["11:00-23:00"],"Sat":["11:00-22:00"],"Sun":["11:00-21:00"]}},"Tomato Bar Pizza Bakery":{"address":"10547 Broadway, Crown Point, IN 46307"},"Battista’s Artisan Pizzeria":{"address":"220 S Main St, Crown Point, IN 46307"},"Koi Asian Bistro":{"address":"204 S Main St, Crown Point, IN 46307","website":"https://www.koiasian.com/","phone":"219-333-2999","menu_url":"https://order.koiasian.com/","ordering_url":"https://order.koiasian.com/","weekly_hours":{"Mon":[],"Tue":["11:00-21:30"],"Wed":["11:00-21:30"],"Thu":["11:00-21:30"],"Fri":["11:00-22:00"],"Sat":["11:00-22:00"],"Sun":["11:00-21:30"]}},"Umi Sushi and Lounge":{"address":"109 W Joliet St, Crown Point, IN 46307","website":"https://umisushiandlounge.com/"},"Twelve Islands":{"address":"114 S Main St, Crown Point, IN 46307"},"Station 21 American Grill":{"address":"201 N Main St, Crown Point, IN 46307","website":"https://www.station-21.com/","phone":"219-661-0021","menu_url":"https://www.station-21.com/menu1","ordering_url":"https://www.toasttab.com/station-21-american-grill","weekly_hours":{"Mon":["11:00-22:00"],"Tue":["11:00-22:00"],"Wed":["11:00-22:00"],"Thu":["11:00-22:00"],"Fri":["11:00-22:30"],"Sat":["11:00-22:30"],"Sun":["11:00-22:00"]},"description":"American grill. Listed schedule reflects kitchen hours; bar hours extend later."},"Off Square Brewing":{"address":"11000 Delaware Pkwy, Crown Point, IN 46307"},"Smalltown Coffee Company":{"address":"306 E Goldsborough St, Crown Point, IN 46307"},"Green is Good by Kate":{"address":"186 S West St, Crown Point, IN 46307"},"Steamwhistle Coffee Roasters":{"address":"924 S Court St, Crown Point, IN 46307"},"Three Monkeys Pub":{"address":"21 W 112th Ave, Crown Point, IN 46307"},"Prime Steakhouse":{"website":"https://primesteakhousecp.com/"},"Ricochet Tacos":{"website":"https://ricochettacos.com/"},"Crown Brewing":{"website":"https://www.crownbrewing.com/"}};
-for(const r of restaurants){if(researchedProfiles[r.name])Object.assign(r,researchedProfiles[r.name],{verificationStatus:'web-researched'});if(r.name==='Carriage Court Pizza')r.website=null;}
-const verifiedHours={"Coppolillo’s Italian Steakhouse":{"hours_source":"https://coppolillos.com/locations/crown-point/","hours_verified_date":"2026-11-28","weekly_hours":{"Mon":["15:00-22:00"],"Tue":["15:00-22:00"],"Wed":["15:00-22:00"],"Thu":["15:00-22:00"],"Fri":["15:00-23:00"],"Sat":["15:00-23:00"],"Sun":["11:00-22:00"]}},"Radius":{"hours_source":"https://radiusvalpo.com/locations/crown-point/","hours_verified_date":"2026-11-28","weekly_hours":{"Mon":["11:00-21:00"],"Tue":["11:00-21:00"],"Wed":["11:00-21:00"],"Thu":["11:00-21:00"],"Fri":["11:00-22:00"],"Sat":["11:00-22:00"],"Sun":["11:00-21:00"]}},"Main Street Cafe":{"hours_source":"https://mainstreetcafecp.com/","hours_verified_date":"2026-11-28","weekly_hours":{"Mon":["07:00-15:00"],"Tue":["07:00-15:00"],"Wed":["07:00-15:00"],"Thu":["07:00-20:00"],"Fri":["07:00-20:00"],"Sat":["07:00-20:00"],"Sun":["07:00-15:00"]}},"Tavern on Main":{"hours_source":"https://tavernonmaincp.com/","hours_verified_date":"2026-11-28","weekly_hours":{"Mon":["11:00-00:00"],"Tue":["11:00-00:00"],"Wed":["11:00-00:00"],"Thu":["11:00-00:00"],"Fri":["11:00-02:00"],"Sat":["11:00-02:00"],"Sun":["11:00-00:00"]}},"Lucrezia Café":{"hours_source":"https://lucreziacafe.com/","hours_verified_date":"2026-11-28","weekly_hours":{"Mon":["11:00-21:00"],"Tue":["11:00-21:00"],"Wed":["11:00-21:00"],"Thu":["11:00-21:00"],"Fri":["11:00-22:00"],"Sat":["11:00-22:00"],"Sun":["11:00-21:00"]}},"One13North":{"hours_source":"https://one13north.com/","hours_verified_date":"2026-11-28","weekly_hours":{"Mon":["11:00-22:00"],"Tue":["11:00-22:00"],"Wed":["11:00-22:00"],"Thu":["11:00-22:00"],"Fri":["11:00-00:00"],"Sat":["11:00-00:00"],"Sun":["11:00-22:00"]}},"Square Roots":{"hours_source":"https://squarerootscp.com/contact/","hours_verified_date":"2026-11-28","weekly_hours":{"Mon":["11:00-22:00"],"Tue":["11:00-22:00"],"Wed":["11:00-22:00"],"Thu":["11:00-22:00"],"Fri":["11:00-23:00"],"Sat":["11:00-23:00"],"Sun":["11:00-21:00"]}},"Bombers BBQ":{"hours_source":"https://bombersbbq.com/contact","hours_verified_date":"2026-11-28","weekly_hours":{"Mon":["11:00-20:00"],"Tue":["11:00-20:00"],"Wed":["11:00-20:00"],"Thu":["11:00-20:00"],"Fri":["11:00-21:00"],"Sat":["11:00-21:00"],"Sun":["11:00-20:00"]}},"Gelsosomo’s Pizzeria":{"hours_source":"https://www.gelscrownpoint.com/","hours_verified_date":"2026-11-28","weekly_hours":{"Mon":["11:00-21:00"],"Tue":["11:00-21:00"],"Wed":["11:00-21:00"],"Thu":["11:00-21:00"],"Fri":["11:00-23:00"],"Sat":["11:00-22:00"],"Sun":["11:00-21:00"]}},"Koi Asian Bistro":{"hours_source":"https://www.koiasian.com/","hours_verified_date":"2026-11-28","weekly_hours":{"Mon":[],"Tue":["11:00-21:30"],"Wed":["11:00-21:30"],"Thu":["11:00-21:30"],"Fri":["11:00-22:00"],"Sat":["11:00-22:00"],"Sun":["11:00-21:30"]}},"Umi Sushi and Lounge":{"hours_source":"https://umisushiandlounge.com/","hours_verified_date":"2026-11-28","weekly_hours":{"Mon":[],"Tue":["12:00-22:00"],"Wed":["12:00-22:00"],"Thu":["12:00-22:00"],"Fri":["12:00-22:00"],"Sat":["12:00-22:00"],"Sun":["12:00-20:00"]}},"Three Monkeys Pub":{"hours_source":"https://threemonkeyspub.com/","hours_verified_date":"2026-11-28","weekly_hours":{"Mon":["11:00-23:00"],"Tue":["11:00-23:00"],"Wed":["11:00-00:00"],"Thu":["11:00-00:00"],"Fri":["11:00-01:00"],"Sat":["11:00-01:00"],"Sun":["11:00-23:00"]}},"Jax’s Crown Town Grill":{"hours_source":"https://www.jaxscrowntown.com/","hours_verified_date":"2026-11-28","weekly_hours":{"Mon":["11:00-20:00"],"Tue":["11:00-20:00"],"Wed":["11:00-20:00"],"Thu":["11:00-20:00"],"Fri":["11:00-22:00"],"Sat":["11:00-22:00"],"Sun":["11:00-19:00"]}},"Prime Steakhouse":{"hours_source":"https://primesteakhousecp.com/","hours_verified_date":"2026-11-28","weekly_hours":{"Mon":["11:00-21:00"],"Tue":["11:00-22:00"],"Wed":["11:00-22:00"],"Thu":["11:00-22:00"],"Fri":["11:00-22:00"],"Sat":["11:00-22:00"],"Sun":["12:00-20:00"]}},"Bedarra Bar":{"hours_source":"https://bedarrabar.com/contact-us","hours_verified_date":"2026-11-28","weekly_hours":{"Mon":[],"Tue":["11:00-23:00"],"Wed":["11:00-23:00"],"Thu":["11:00-23:00"],"Fri":["11:00-23:00"],"Sat":["11:00-23:00"],"Sun":["10:30-15:30"]}},"Station 21 American Grill":{"hours_source":"https://www.station-21.com/","hours_verified_date":"2026-11-28","weekly_hours":{"Mon":["11:00-22:00"],"Tue":["11:00-22:00"],"Wed":["11:00-22:00"],"Thu":["11:00-22:00"],"Fri":["11:00-22:30"],"Sat":["11:00-22:30"],"Sun":["11:00-22:00"]}},"Beggars Pizza":{"hours_source":"https://www.beggarspizza.com/locations/crown-point","hours_verified_date":"2026-11-28","weekly_hours":{"Mon":["11:00-20:00"],"Tue":["11:00-20:00"],"Wed":["11:00-20:00"],"Thu":["11:00-20:00"],"Fri":["11:00-21:00"],"Sat":["11:00-21:00"],"Sun":["12:00-20:00"]}},"Tomato Bar Pizza Bakery":{"hours_source":"https://tomatobarpizza.com/locations/","hours_verified_date":"2026-11-28","weekly_hours":{"Mon":["11:00-21:00"],"Tue":["11:00-21:00"],"Wed":["11:00-21:00"],"Thu":["11:00-21:00"],"Fri":["11:00-22:00"],"Sat":["11:00-22:00"],"Sun":["11:00-21:00"]}},"Off Square Brewing":{"hours_source":"https://offsquarebrewing.com/menu/","hours_verified_date":"2026-11-28","weekly_hours":{"Mon":["11:30-21:00"],"Tue":["11:30-21:00"],"Wed":["11:30-22:00"],"Thu":["11:30-22:00"],"Fri":["11:30-22:00"],"Sat":["11:30-22:00"],"Sun":["11:30-21:00"]}},"Parlor Doughnuts":{"hours_source":"https://www.parlordoughnuts.com/shops/crown-point-in","hours_verified_date":"2026-11-28","weekly_hours":{"Mon":["06:00-17:00"],"Tue":["06:00-17:00"],"Wed":["06:00-17:00"],"Thu":["06:00-17:00"],"Fri":["06:00-17:00"],"Sat":["07:00-16:00"],"Sun":["07:00-16:00"]}},"Crown Brewing":{"hours_source":"https://www.crownbrewing.com/contact","hours_verified_date":"2026-11-28","weekly_hours":{"Mon":["11:00-23:00"],"Tue":["11:00-23:00"],"Wed":["11:00-23:00"],"Thu":["11:00-23:00"],"Fri":["11:00-00:00"],"Sat":["11:00-00:00"],"Sun":["11:00-23:00"]}},"White Hawk Country Club":{"hours_source":"https://www.whitehawkcountryclub.com/tee-time/","hours_verified_date":"2026-11-28","weekly_hours":{"Mon":[],"Tue":[],"Wed":["16:00-21:00"],"Thu":["11:00-21:00"],"Fri":["11:00-22:00"],"Sat":["11:00-22:00"],"Sun":["11:00-16:00"]}},"Culinary Misfits":{"hours_source":"https://culinarymisfitscp.com/contact/","hours_verified_date":"2026-11-28","weekly_hours":{"Mon":["11:00-21:00"],"Tue":["11:00-21:00"],"Wed":["11:00-21:00"],"Thu":["11:00-21:00"],"Fri":["11:00-22:00"],"Sat":["11:00-22:00"],"Sun":["10:00-20:00"]}}};
-const verifiedHourNotes={"Three Monkeys Pub":"Kitchen closes 9 PM Sunday–Tuesday and 10 PM Wednesday–Saturday.","Bedarra Bar":"21+ only. Kitchen closes at 10 PM Tuesday–Saturday.","White Hawk Country Club":"River Rock restaurant winter hours effective November 1; golf course hours are separate."};
-for(const r of restaurants){if(verifiedHours[r.name])Object.assign(r,verifiedHours[r.name]);if(verifiedHourNotes[r.name])r.description=[r.description,verifiedHourNotes[r.name]].filter(Boolean).join(' ');}
-const additionalHours={"Sip Coffee House":{"hours_source":"https://www.sipcoffeehousecafe.com/location","hours_source_type":"official","hours_verified_date":"2026-11-28","weekly_hours":{"Mon":["06:00-21:00"],"Tue":["06:00-21:00"],"Wed":["06:00-21:00"],"Thu":["06:00-21:00"],"Fri":["06:00-21:00"],"Sat":["06:00-21:00"],"Sun":["06:00-21:00"]}},"Smalltown Coffee Company":{"hours_source":"https://www.smalltown.coffee/","hours_source_type":"official","hours_verified_date":"2026-11-28","weekly_hours":{"Mon":[],"Tue":["07:00-15:00"],"Wed":["07:00-15:00"],"Thu":["07:00-15:00"],"Fri":["07:00-15:00"],"Sat":["08:00-15:00"],"Sun":["08:00-15:00"]}},"Carriage Court Pizza":{"hours_source":"https://members.crossroadschamber.org/list/member/carriage-court-pizza-5521","hours_source_type":"business listing","hours_verified_date":"2026-11-28","weekly_hours":{"Mon":["11:00-21:00"],"Tue":["11:00-21:00"],"Wed":["11:00-21:00"],"Thu":["11:00-22:00"],"Fri":["11:00-22:00"],"Sat":["11:00-22:00"],"Sun":["11:00-21:00"]}},"Twelve Islands":{"hours_source":"https://www.tripadvisor.com.sg/Restaurant_Review-g37043-d4979452-Reviews-Twelve_Islands-Crown_Point_Indiana.html","hours_source_type":"claimed listing","hours_verified_date":"2026-11-28","weekly_hours":{"Mon":["07:30-14:00"],"Tue":["07:30-19:00"],"Wed":["07:30-19:00"],"Thu":["07:30-19:00"],"Fri":["07:30-19:00"],"Sat":["07:30-14:00"],"Sun":["07:30-14:00"]}},"Ramen District":{"hours_source":"https://toast.app/r/ramendistrict/order","hours_source_type":"official ordering hours","hours_verified_date":"2026-11-28","weekly_hours":{"Mon":["12:00-20:30"],"Tue":[],"Wed":["12:00-20:30"],"Thu":["12:00-20:30"],"Fri":["12:00-20:30"],"Sat":["12:00-20:30"],"Sun":["12:00-19:30"]}},"Beck’s Crown Bakery":{"hours_source":"https://www.restaurantji.com/in/crown-point/becks-crown-bakery-/","hours_source_type":"third-party","hours_verified_date":"2026-11-28","weekly_hours":{"Mon":[],"Tue":["07:00-17:00"],"Wed":["07:00-17:00"],"Thu":["07:00-17:00"],"Fri":["07:00-17:00"],"Sat":["07:00-15:00"],"Sun":[]}},"Lincoln Carryouts":{"hours_source":"https://www.restaurantji.com/in/crown-point/lincoln-carryouts-/","hours_source_type":"third-party","hours_verified_date":"2026-11-28","weekly_hours":{"Mon":["10:00-19:00"],"Tue":["10:00-19:00"],"Wed":["10:00-19:00"],"Thu":["10:00-19:00"],"Fri":["10:00-19:00"],"Sat":["10:00-19:00"],"Sun":[]}},"Steamwhistle Coffee Roasters":{"hours_source":"https://www.restaurantji.com/in/crown-point/steamwhistle-coffee-roasters-/","hours_source_type":"third-party","hours_verified_date":"2026-11-28","weekly_hours":{"Mon":["06:00-16:00"],"Tue":["06:00-16:00"],"Wed":["06:00-16:00"],"Thu":["06:00-16:00"],"Fri":["06:00-16:00"],"Sat":["07:00-14:00"],"Sun":["07:00-14:00"]}},"Azucar":{"hours_source":"https://www.restaurantji.com/in/crown-point/azucar-/","hours_source_type":"third-party","hours_verified_date":"2026-11-28","weekly_hours":{"Mon":[],"Tue":["13:00-21:00"],"Wed":["13:00-21:00"],"Thu":["13:00-21:00"],"Fri":["13:00-21:00"],"Sat":["13:00-21:00"],"Sun":["13:00-21:00"]}},"Provecho Latin Provisions":{"hours_source":"https://provechocp.com/","hours_source_type":"business listing","hours_verified_date":"2026-11-28","weekly_hours":{"Mon":[],"Tue":["16:00-21:00"],"Wed":["16:00-21:00"],"Thu":["16:00-21:00"],"Fri":["16:00-22:00"],"Sat":["11:00-22:00"],"Sun":["11:00-20:00"]}}};
-for(const r of restaurants){if(additionalHours[r.name])Object.assign(r,additionalHours[r.name]);if(r.name==='Ricochet Tacos'){r.approved=false;r.closure_notice='Permanently closed per business listing';}if(r.name==='Carriage Court Pizza'){r.address='211 S East St # A, Crown Point, IN 46307';r.phone='219-663-6551';r.ordering_url='https://carriagecourtpizza.hungerrush.com/Order/Menu/1';}if(r.name==='Ramen District')r.description='Hours shown reflect online ordering availability; dine-in hours may differ.';}
-const finalHoursAndOrdering={"Beggars Pizza":{"ordering_url":"https://www.beggarspizza.com/locations/crown-point","doordash_url":"https://www.doordash.com/store/beggars-pizza-crown-point-428178/","ubereats_url":"https://www.ubereats.com/store/beggars-pizza-crown-point/9IIxlw0qUvi6MZvVFu7xkg"},"Battista’s Artisan Pizzeria":{"website":"https://www.battistasartisanpizzeria.com/","ordering_url":"https://www.battistasartisanpizzeria.com/","menu_url":"https://www.battistasartisanpizzeria.com/","doordash_url":"https://www.doordash.com/store/battistas-artisan-pizzeria-831154/","weekly_hours":{"Mon":[],"Tue":["11:00-21:00"],"Wed":["11:00-21:00"],"Thu":["11:00-21:00"],"Fri":["11:00-21:00"],"Sat":["11:00-21:00"],"Sun":["12:00-19:00"]},"hours_source":"https://www.google.com/maps/search/?api=1&query=Battista%27s+Artisan+Pizzeria+Crown+Point"},"Green is Good by Kate":{"weekly_hours":{"Mon":["11:00-17:00"],"Tue":["11:00-17:00"],"Wed":["11:00-17:00"],"Thu":["11:00-17:00"],"Fri":["11:00-17:00"],"Sat":["10:00-14:00"],"Sun":[]},"hours_source":"https://restaurantguru.com/Green-is-Good-by-Kate-Crown-Point","ubereats_url":"https://www.ubereats.com/store/green-is-good-by-kate/VRSY4juPS_-4QllCabpdEA"},"Mr. CheezyCakes Dessert and Snack Bar":{"weekly_hours":{"Mon":[],"Tue":[],"Wed":["11:00-21:00"],"Thu":["11:00-21:00"],"Fri":["11:00-22:00"],"Sat":["11:00-22:00"],"Sun":["11:00-21:00"]},"hours_source":"https://restaurantguru.com/Mr-CheezyCakes-Dessert-and-Snack-Bar-Crown-Point","doordash_url":"https://www.doordash.com/store/mr.-cheezy-cakes-dessert-and-snack-bar-crown-point-30679159/"},"Sundae Funday":{"weekly_hours":{"Mon":[],"Tue":["14:00-21:00"],"Wed":["14:00-21:00"],"Thu":["14:00-21:00"],"Fri":["14:00-21:00"],"Sat":["14:00-21:00"],"Sun":["14:00-21:00"]},"hours_source":"https://www.google.com/maps/search/?api=1&query=Sundae+Funday+928+S+Court+St+Crown+Point","doordash_url":"https://www.doordash.com/store/sundae-funday-cp-crown-point-26215752/"},"Cafe Fresco":{"weekly_hours":{"Mon":["07:00-17:00"],"Tue":["07:00-17:00"],"Wed":["07:00-17:00"],"Thu":["07:00-17:00"],"Fri":["07:00-17:00"],"Sat":["08:00-16:00"],"Sun":["08:00-16:00"]},"hours_source":"https://www.yelp.com/biz/cafe-fresco-crown-point","hours_note":"Published schedules differ; call to confirm.","doordash_url":"https://www.doordash.com/store/1523487/"},"Gelsosomo’s Pizzeria":{"doordash_url":"https://www.doordash.com/store/gelsosomo%C2%B4s-pizzeria-crown-point-40757075/"},"Koi Asian Bistro":{"doordash_url":"https://www.doordash.com/store/koi-asian-bistro-inc-crown-point-37223487/","ubereats_url":"https://www.ubereats.com/store/koi-asian-bistro-204-south-main-street/go5MoAY8U02NSnbW6IwvxQ"},"Main Street Cafe":{"doordash_url":"https://www.doordash.com/store/main-st-cafe-crown-point-421864/","ubereats_url":"https://www.ubereats.com/store/main-street-cafe/0T0CyPb8WF-Ia1ZYtJkgEg"},"Lincoln Carryouts":{"doordash_url":"https://www.doordash.com/store/lincoln-carry-outs-crown-point-crown-point-24998428/"},"Parlor Doughnuts":{"doordash_url":"https://www.doordash.com/store/parlor-doughnuts-crown-point-30093145/","ubereats_url":"https://www.ubereats.com/store/parlor-doughnuts-crown-point-in/NLNel4EZXEmBUVRP8HcRMA"},"Station 21 American Grill":{"doordash_url":"https://www.doordash.com/store/station-21-crown-point-680840/"},"Ramen District":{"ordering_url":"https://toast.app/r/ramendistrict/order","doordash_url":"https://www.doordash.com/store/ramen-district-2750112/"}};
-for(const r of restaurants){if(finalHoursAndOrdering[r.name])Object.assign(r,finalHoursAndOrdering[r.name]);if(r.hours_note)r.description=[r.description,r.hours_note].filter(Boolean).join(' ');}
-const directoryBios={"Coppolillo’s Italian Steakhouse":["Italian steakhouse combining classic steakhouse dining with Italian-inspired dishes. A choice for dinner, celebrations and special occasions, with steaks and Italian specialties on the menu.","https://www.opentable.com/r/coppolillos-italian-steakhouse-crown-point"],"Radius":["Located on the historic Square, Radius serves chef-inspired burgers, small plates, salads and late-night favorites alongside creative cocktails. The downstairs Book Club offers a separate speakeasy experience.","https://radiusvalpo.com/radius-crown-point/"],"Main Street Cafe":["A family diner serving Crown Point since 1971. Find familiar breakfast favorites and creative dishes alongside lunch options in a casual downtown setting.","https://mainstreetcafecp.com/"],"Tavern on Main":["A modern gastropub on the Square with street tacos, creative appetizers, chicken and waffles and a menu that blends familiar comfort food with contemporary flavors. Ages 21 and over. Kitchen closes earlier than the bar.","https://tavernonmaincp.com/"],"Lucrezia Café":["Northern Italian cooking in a relaxed, eclectic restaurant setting. Explore Italian specialties, takeout and catering options at the Crown Point location.","https://lucreziacafe.com/"],"One13North":["Downtown kitchen and bar featuring fresh takes on familiar favorites, creative cocktails and a changing selection of food and entertainment offerings.","https://one13north.com/"],"Provecho Latin Provisions":["Chef-driven dining inspired by Latin America and Spain. Explore shareable dishes, inventive entrées, cocktails and mocktails in an elegant setting overlooking Crown Point’s historic Square.","https://provechocp.com/"],"Prime Steakhouse":["A steak and seafood restaurant on Crown Point’s historic Square, offering steaks, seafood, pasta and classic cocktails. A dining option for celebrations and evenings out.","https://primesteakhousecp.com/"],"Culinary Misfits":["A creative American restaurant serving dishes such as firecracker shrimp, loaded nachos and wood-fired flatbreads. Explore a playful menu of familiar favorites with unexpected flavor combinations.","https://culinarymisfitscp.com/menu"],"Square Roots":["A downtown restaurant with globally inspired comfort food, creative burgers, smoked wings, sandwiches and pizza. Its varied menu brings familiar American dishes together with international influences.","https://squarerootscp.com/menu"],"Crown Brewing":["A Crown Point brewery reviving the city's historic brewing name. Visit for locally brewed craft beer and a full bar, with Carriage Court Pizza located alongside the brewery.","https://www.crownbrewing.com/our_story"],"Carriage Court Pizza":["A longtime Crown Point pizzeria serving the community for more than four decades. Enjoy pizza and convenient carryout, with Crown Brewing located at the same property.","https://carriagecourtpizza.com/"],"White Hawk Country Club":["River Rock Restaurant is located inside the clubhouse at White Hawk Country Club. Stop in for a meal before or after golf, or visit the restaurant on its own. Winter restaurant hours apply from November 1; golf course hours are separate.","https://www.whitehawkcountryclub.com/"],"Lincoln Carryouts":["A Crown Point sandwich shop serving carryout favorites, including grilled sandwiches and deli-style combinations. A convenient choice for a casual lunch or a meal to take home.","https://www.total-takeout.com/order/restaurant/1569"],"Bombers BBQ":["A barbecue restaurant specializing in smoked meats, with brisket and inventive barbecue dishes such as loaded nachos. The Crown Point location offers online ordering and a drive-through pickup window. Smoked items may sell out during the day.","https://bombersbbq.com/"],"Gelsosomo’s Pizzeria":["A neighborhood pizzeria offering pizza, wings, appetizers and other lunch and dinner favorites. Dine in or order online for carryout and delivery.","https://www.gelscrownpoint.com/lunch-and-dinner-menu"],"Tomato Bar Pizza Bakery":["Pizza-focused restaurant serving specialty pies, oven-baked sandwiches and salads. The menu includes options for different dietary preferences, with gluten-free preparation limitations noted by the restaurant.","https://tomatobarpizza.com/menu/"],"Battista’s Artisan Pizzeria":["A local pizzeria specializing in artisan pies, pan pizzas and its signature take on stuffed pizza. Browse the menu and order directly from its online storefront.","https://www.battistasartisanpizzeria.com/"],"Koi Asian Bistro":["Japanese and Asian cuisine in downtown Crown Point, featuring sushi, sashimi, specialty rolls, hibachi, teriyaki, ramen and rice dishes. Dine in or order takeout, with lunch selections and vegetable options.","https://www.koiasian.com/"],"Umi Sushi and Lounge":["A sushi lounge above Prime Steakhouse on the historic Square. Explore specialty rolls, sushi and sashimi, with a menu designed for both experienced sushi diners and those trying it for the first time.","https://umisushiandlounge.com/"],"Twelve Islands":["A casual downtown diner serving Greek and American food, with breakfast, lunch and dinner selections. Its menu combines traditional Greek dishes with familiar diner favorites.","https://www.tripadvisor.com/Restaurant_Review-g37043-d4979452-Reviews-Twelve_Islands-Crown_Point_Indiana.html"],"Station 21 American Grill":["A hometown American grill created by two former Crown Point Bulldogs. The menu includes Angus burgers, lake perch, ahi tuna tacos and family-friendly favorites. Late-night menu availability differs from regular kitchen service.","https://www.station-21.com/about-us"],"Off Square Brewing":["A Crown Point craft brewery and restaurant featuring its own beer selection and a dedicated food menu. Explore the tap list and dining options at its Delaware Parkway location.","https://offsquarebrewing.com/"],"Sip Coffee House":["An artisan café on Court Street offering coffeehouse drinks and café fare. Explore espresso-based beverages and other coffee selections at this downtown gathering spot.","https://www.sipcoffeehousecafe.com/drinks"],"Cafe Fresco":["A downtown café offering lattes, coffee flights, smoothies, tea and boba drinks. Stop by for a beverage while exploring the Square. Published business hours differ; call to confirm.","https://cafe-fresco.ueniweb.com/"],"Smalltown Coffee Company":["A Crown Point specialty coffee business focused on small-batch roasting. Visit its local coffee shop or explore its freshly roasted coffee offerings for homes, cafés and businesses.","https://www.smalltown.coffee/"],"Green is Good by Kate":["A health-focused eatery featuring quinoa bowls, vegetable-forward meals and baked treats. The menu includes vegan, vegetarian and gluten-free choices, such as mushroom quinoa bowls and banana bread.","https://www.ubereats.com/store/green-is-good-by-kate/VRSY4juPS_-4QllCabpdEA"],"Steamwhistle Coffee Roasters":["A Crown Point coffee roaster and café on South Court Street, offering a local stop for coffee. Check the listing for current business hours before visiting.","https://www.restaurantji.com/in/crown-point/steamwhistle-coffee-roasters-/"],"Three Monkeys Pub":["A neighborhood pub serving American bar food, including its signature Monkey Rolls. Guests must be 21 or older. Kitchen closes at 9 PM Sunday–Tuesday and 10 PM Wednesday–Saturday.","https://threemonkeyspub.com/menu/"],"Azucar":["A dessert and ice cream shop on North Main Street in downtown Crown Point. Stop in for a sweet treat while exploring the Square.","https://www.restaurantji.com/in/crown-point/azucar-/"],"Beck’s Crown Bakery":["A full-service hometown bakery serving Crown Point and neighboring communities since 1969. Explore cakes, cupcakes, cake pops and baked treats for everyday visits and special celebrations.","https://www.beckscrownbakery.com/"],"Back in Time Donuts & Creamery":["A downtown Crown Point doughnut and creamery listing. Find it on North Main Street; current business hours and menu availability still require confirmation.","https://usabusinesssearch.com/indiana/crown-point/bakeries/"],"Parlor Doughnuts":["A craft doughnut and coffee shop featuring layered doughnuts, specialty coffee and breakfast items. Its menu also includes vegan, gluten-friendly and keto-friendly selections.","https://visitindiana.in.gov/listing/parlor-doughnuts-crown-point/20054/"],"Sundae Funday":["A local ice cream shop on South Court Street. Visit for a frozen dessert or explore its Crown Point delivery menu for a treat at home.","https://www.restaurantji.com/in/crown-point/sundae-funday-crown-point-/"],"Mr. CheezyCakes Dessert and Snack Bar":["A downtown dessert stop featuring rotating cheesecake slices and creative sweets, including a baklava-inspired sundae. Explore its snack and dessert menu or order through DoorDash.","https://www.doordash.com/en/store/mr.-cheezy-cakes-dessert-and-snack-bar-crown-point-30679159"],"Jax’s Crown Town Grill":["A family-owned restaurant named after the owners’ son and grandson, Jax. The menu brings American and Polish favorites together, including wings, burgers and pierogi.","https://www.jaxscrowntown.com/"],"Ramen District":["A Japanese-inspired restaurant inside the historic courthouse shops. Explore ramen bowls, bao buns, boba tea, refreshing drinks and Japanese whisky. Previously listed hours reflect online ordering availability.","https://merakihg.com/ramen-district"],"Bedarra Bar":["A cocktail bar near downtown Crown Point with shareable plates, crafted drinks and brunch selections. Ages 21 and over; kitchen closes earlier than the bar.","https://bedarrabar.com/"],"Beggars Pizza":["The Crown Point location of Beggars Pizza offers a dining room, bar, banquet rooms and weekday buffet, plus pizza by the slice, carryout and catering.","https://www.beggarspizza.com/locations/crown-point"]};
-const profileEnrichment={"Radius":{"website":"https://radiusvalpo.com/radius-crown-point/"},"One13North":{"menu_url":"https://one13north.com/menu/"},"Lucrezia Café":{"ordering_url":"https://crownpoint.smartonlineorder.com/","menu_url":"https://crownpoint.smartonlineorder.com/"},"Prime Steakhouse":{"address":"109 W Joliet St, Crown Point, IN 46307","menu_url":"https://primesteakhousecp.com/menu/"},"Umi Sushi and Lounge":{"menu_url":"https://umisushiandlounge.com/menu/"},"Square Roots":{"menu_url":"https://squarerootscp.com/menu/","ordering_url":"https://squarerootscp.com/order"},"Culinary Misfits":{"website":"https://culinarymisfitscp.com/","menu_url":"https://culinarymisfitscp.com/menu"},"Bombers BBQ":{"ordering_url":"https://order.toasttab.com/online/bombers-bbq-crown-point-35-west-112th-avenue"},"Tomato Bar Pizza Bakery":{"website":"https://tomatobarpizza.com/","menu_url":"https://tomatobarpizza.com/menu/","ordering_url":"https://tomatobar.com/order/tomato-bar-pizza-bakery-crowne-point","vegan":true,"vegetarian":true},"White Hawk Country Club":{"website":"https://www.whitehawkcountryclub.com/"},"Off Square Brewing":{"website":"https://offsquarebrewing.com/","menu_url":"https://offsquarebrewing.com/menu/"},"Three Monkeys Pub":{"website":"https://threemonkeyspub.com/","menu_url":"https://threemonkeyspub.com/menu/"},"Beck’s Crown Bakery":{"phone":"219-663-4030"},"Green is Good by Kate":{"phone":"219-351-3863","vegan":true,"vegetarian":true},"Cafe Fresco":{"menu_url":"https://cafe-fresco.ueniweb.com/price-list/"},"Sip Coffee House":{"menu_url":"https://www.sipcoffeehousecafe.com/drinks","ubereats_url":"https://www.ubereats.com/store/sip-coffee-house-crown-point/Ey4VVZcdRRyZ6hCmuqwBjg"},"Parlor Doughnuts":{"menu_url":"https://www.parlordoughnuts.com/menu","vegan":true,"vegetarian":true},"Ramen District":{"menu_url":"https://ramendistrict.com/menu/ramendistrict","ordering_url":"https://ramendistrict.com/order","ubereats_url":"https://www.ubereats.com/store/ramen-district/ZB3rffRUUCKcH27K21kBUQ"},"Bedarra Bar":{"menu_url":"https://bedarrabar.com/menu","ordering_url":"https://bedarrabar.toast.site/order"},"Gelsosomo’s Pizzeria":{"menu_url":"https://www.gelscrownpoint.com/lunch-and-dinner-menu"},"Crown Brewing":{"address":"211 S East St, Crown Point, IN 46307"},"Station 21 American Grill":{"ordering_url":"https://order.toasttab.com/online/station-21-american-grill"}};
-for(const r of restaurants){if(directoryBios[r.name]){const [description,source]=directoryBios[r.name];r.description=description;r.description_source=source;}if(profileEnrichment[r.name])Object.assign(r,profileEnrichment[r.name]);}
-const localExpansion=[["SUGO Italian Kitchen",["Italian","Pizza"],null,"https://sugocp.com/","Italian dining on the historic Square, featuring fresh pasta, stone-baked pizza and cocktails served through an overhead delivery system.",null,null],["Pappas Restaurant & Bar",["American"],"1130 N Main St","https://pappascrownpoint.com/","Local restaurant and bar offering American dining, with a published food menu and convenient North Main Street location.","219-662-7900",null,"https://pappascrownpoint.com/menu/"],["Fahrenheit Two Twelve",["Steakhouse","American","Italian"],"10805 Broadway","https://fht212.com/","American steakhouse sharing a kitchen with Trattoria Roma. Find steaks, ribs, seafood, pasta and Sunday brunch.","219-500-8765","11-21,11-21,11-21,11-21,11-21:30,11-21:30,08-20",null,"https://fht212.com/"],["Refuge Cafe",["Bakery & Coffee","Breakfast & Brunch"],"1150 N Main St","https://refugecafe.co/","Family- and veteran-owned café serving coffee and breakfast fare.",null,null,null,null,"https://www.doordash.com/store/refuge-coffee-crown-point-26275379","https://www.ubereats.com/store/refuge-1150-n-main-st/VXSAU00lSJCaJCmD4iO5YA"],["Green Apple Pancake House",["Breakfast & Brunch","American"],"1312 N Main St",null,"Neighborhood breakfast and lunch spot with pancakes and classic diner dishes.",null,null,"https://www.total-takeout.com/order/restaurant/green-apple---cp-menu/1575",null,null,"https://www.ubereats.com/store/green-apple-pancake-house-1312-n-main-st/2pE8tBM1SYyEMDx0MYEDRw"],["Eli’s Golden Apple",["Breakfast & Brunch","American"],"101 E 107th Ave",null,"Breakfast and lunch restaurant serving pancakes, omelets and its signature oven-baked apple pancake.",null,null,"https://www.total-takeout.com/order/restaurant/elis-golden-apple-restaurant---cp-menu/1574"],["Pho Fusion + Jasmine Tea",["Vietnamese","Chinese & Asian","Boba Tea"],"1107 N Main St","https://www.phofusionjasminetea.com/","Modern Asian eatery serving pho and tea drinks, with dine-in and delivery options.","219-323-3118","11-20,11-20,11-20,11-20,11-20,11-20,11-19",null,null,null,"https://www.ubereats.com/store/pho-fusion-%2B-jasmine-tea/Y1EHGUh5QM-V8lME-IGy3Q"],["La Quesadilla Mexican Grill",["Mexican"],"10761 Broadway","https://laqmex.com/locations-crown-point/","Regional Mexican restaurant offering traditional dishes, daily specials, outdoor seating and drive-through service.","219-226-4540",null,"https://laqmex.com/locations-crown-point/"],["Taco Depot",["Mexican"],"1234 N Main St","https://tacodepot.shop/menu/crown-point","Local taco shop serving tacos, burritos, quesadillas and combination meals.",null,null,"https://tacodepot.shop/menu/crown-point","https://tacodepot.shop/menu/crown-point",null,"https://www.ubereats.com/store/taco-depot-crown-point/4PG7c1HlWAGfGR7U4EWn5Q"],["Casa Balbina",["Mexican","Breakfast & Brunch"],"620 E North St","https://casa-balbina.com/crown-point","Mexican restaurant and pancake house combining breakfast favorites with tacos, fajitas and other Mexican dishes.","219-663-8360",null,null,null,null,"https://apple-maps-app-clip.failover.ubereats.com/store/casa-balbina/qpN_bVwmUTyl44b9r6ZJ8w"],["Santa Fe Restaurant & Bar",["Mexican","Pub & Bar"],"1500 E Summit St","https://www.santaferestaurantandbar.com/","Mexican restaurant with a full bar, food specials and online ordering.","219-213-2358","11-22,11-22,11-22,11-22,11-22:30,11-22:30,11-21",null,"https://santa-fe-2-crown-point.cloveronline.com/"],["Nicky’s Gyros",["Greek","Sandwiches & Subs","American"],"1500 N Main St",null,"Casual counter-service restaurant serving gyros, burgers, Italian beef and sandwiches.",null,null,null,null,null,"https://www.ubereats.com/store/nickys-gyros-crown-point/6byjoShzVIWHAjkjciOMrw"],["Sandwich City & Olympic Imported Foods",["Sandwiches & Subs","Greek"],"1441 E Summit Plaza","https://sandwich-city.com/","Local deli and imported-food shop offering baguette sandwiches, panini, soups, salads, desserts and catering.","219-661-1700","09-18,09-18,09-18,09-18,09-18,09-18,X"],["China King",["Chinese & Asian"],"106 S Main St","https://www.chinakingcrownpoint.com/","Downtown Chinese takeout restaurant serving noodles, fried rice, combination plates and chef specialties.","219-663-6633","11-20:30,X,11-20:30,11-20:30,11-20:30,11-20:30,12-20:30",null,"https://www.chinakingcrownpoint.com/"],["Jilly’s Boutique Cafe",["Bakery & Coffee","Breakfast & Brunch"],"238 S Main St",null,"Boutique café serving specialty coffee, espresso drinks, pastries and café fare.",null,null,"https://order.toasttab.com/online/jillys-boutique-cafe-238-south-main-street","https://order.toasttab.com/online/jillys-boutique-cafe-238-south-main-street"],["Sweet Retreat Cake Boutique",["Desserts","Bakery & Coffee"],"1117 N Main St",null,"Local bakery specializing in cakes and cupcakes for celebrations and sweet treats.",null],["Public Bar & Rec",["Pub & Bar","American"],"210 S Main St","https://publicbarandrec.com/","Downtown bar and recreation venue with games, cocktails and pub food. Kitchen closes at 1 AM Friday and Saturday.","219-207-8006","11-00,11-00,11-00,11-00,11-02,10-02,10-00","https://publicbarandrec.com/food"],["Martony’s Bar",["Pub & Bar","American"],"104 S Main St",null,"Neighborhood downtown bar with casual pub fare and a sports-bar atmosphere."]];
-for(const [name,categories,address,website,description,phone,schedule,menu_url,ordering_url,doordash_url,ubereats_url] of localExpansion){if(restaurants.some(r=>r.name===name))continue;const p={id:'cp-local-'+name.toLowerCase().replace(/[^a-z0-9]+/g,'-'),name,categories,primary_category:categories[0],city:'Crown Point',approved:true,is_example:false,featured:false,soup_enabled:false,description,website,phone,menu_url,ordering_url,doordash_url,ubereats_url,verificationStatus:'web-researched'};if(address)p.address=address+', Crown Point, IN 46307';if(schedule)p.weekly_hours=Object.fromEntries(schedule.split(',').map((s,i)=>[['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][i],s==='X'?[]:[s.split('-').map(t=>t.includes(':')?t:t+':00').join('-')]]));if(name==='SUGO Italian Kitchen')p.hours='Dinner nightly from 4 PM; Fri–Sun noon–10 PM. See website for details.';restaurants.push(p);}
-// Featured placements for Crown Point only.
-for(const r of restaurants){if(r.name==='Radius'){r.featured=true;r.featured_rank=200;}if(r.name==='Sandwich City & Olympic Imported Foods'){r.featured=true;r.featured_rank=100;}}
-const nextLocalBatch=[["FLUID Coffee Roasters",["Bakery & Coffee"],"10641 Broadway","219-213-2044","https://www.fluidcoffeelove.com/locations","Northwest Indiana specialty coffee roaster with a spacious Crown Point café featuring local art, plants and coffee prepared by its barista team."],["Kaffa Cafe",["Bakery & Coffee","Desserts"],"122 E 109th Ave","219-213-2613","https://thekaffacafe.com/","Coffeehouse featuring espresso drinks, matcha, refreshers, desserts and beverage flights."],["Café Ethne",["Bakery & Coffee"],"909 Pratt St",null,null,"A small Crown Point café on Pratt Street. Public access and regular hours should be confirmed before visiting."],["Little Scouts Play Cafe",["Bakery & Coffee"],"550 N Indiana Ave","219-356-2010","https://littlescoutsplaycafe.com/","Family play café combining a coffee stop with a space for children to play. Check the website for admission and session details."],["Pizza Cellar",["Pizza","Italian"],"210 N Court St","219-661-0000","https://www.pizzacellar.menu/home.html","Crown Point pizzeria established in 1972, offering Italian food, carryout, delivery and catering.","16-21,X,16-21,16-21,16-22,16-22,16-21"],["S&T Too",["Italian","Pizza"],"101 W Joliet St","219-306-4553","https://crownpoint.sandttoo.com/","Regional Italian specialty market featuring pizza-making kits, meats, sauces, pasta and other Italian groceries.","08-17,08-17,08-17,08-17,08-17,08-17,08-17"],["Back Court Bar & Grill",["Pub & Bar","American"],"932 S Court St","219-310-8416","https://bcbarcatering.com/","Neighborhood bar and grill near the fairgrounds offering pub food, drinks and catering."],["Pivot Lounge",["American","Pub & Bar"],"11217 Whitcomb St","219-226-4325","https://pivotloungein.com/","Local restaurant and lounge across from Oak Knoll Golf Course, serving comfort food and drinks. Welcomes guests aged 14 and older.","14:30-21,14:30-21,14:30-21,14:30-21,14:30-21,11-21,?"],["Schoop’s Hamburgers",["Burgers","American","Breakfast & Brunch"],"1124 N Main St","219-663-2288","https://www.schoophamburgers.com/locations","Regional Northwest Indiana hamburger restaurant known for diner-style burgers and classic American fare."],["Langel’s Pizza",["Pizza","Italian"],"1198 E Summit St","219-663-8888","https://www.langelspizza.com/location.php","Regional pizzeria offering carryout and delivery and serving Buddy & Pal’s in Crown Point.","11-21,11-21,11-21,11-21,11-22,11-22,11-21","https://langelspizza.com/pdf/Crown-Point-Menu.pdf"],["Buddy & Pal’s Place",["Pub & Bar","American","Pizza"],"1206 E Summit St","219-662-0088",null,"Local sports bar with games and entertainment, serving pizza from neighboring Langel’s."],["Court Street Burrito",["Mexican","Breakfast & Brunch"],"930 S Court St Ste B","219-226-4427","https://www.ordercourtstreetburrito.com/","Casual Mexican restaurant serving burritos, tacos, breakfast dishes and vegetarian and vegan options, with carryout and delivery.","11-21,11-21,11-21,11-21,11-22,11-22,11-21","https://www.ordercourtstreetburrito.com/","https://www.ordercourtstreetburrito.com/"],["Fat Burrito",["Mexican"],"1302 N Main St Ste 2",null,null,"Regional Mexican restaurant featuring large burritos, tacos and combination dinners.",null,"https://www.total-takeout.com/order/restaurant/fat-burrito---cp-main-menu/1473"],["Aurelio’s Pizza",["Pizza","Italian"],"1900 N Main St","219-662-9900","https://www.aureliospizza.com/location/crown-point/","Regional family pizza brand founded in 1959. Crown Point offers dine-in, carryout, delivery and catering. Listed hours are carryout; dining room opens at 4 PM weekdays and 11:30 AM weekends.","11:30-21,11:30-21,11:30-21,11:30-21,11:30-22,11:30-22,11:30-21","https://www.aureliospizza.com/location/crown-point/"]];
-for(const [name,categories,address,phone,website,description,schedule,menu_url,ordering_url] of nextLocalBatch){if(restaurants.some(r=>r.name===name))continue;const p={id:'cp-local-'+name.toLowerCase().replace(/[^a-z0-9]+/g,'-'),name,categories,primary_category:categories[0],address:address+', Crown Point, IN 46307',phone,website,description,menu_url,ordering_url,city:'Crown Point',city_slug:'crown-point',approved:true,is_example:false,featured:false,soup_enabled:false};if(schedule)p.weekly_hours=Object.fromEntries(schedule.split(',').flatMap((s,i)=>s==='?'?[]:[[['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][i],s==='X'?[]:[s.split('-').map(t=>t.includes(':')?t:t+':00').join('-')]]]));if(name==='Court Street Burrito'){p.vegan=true;p.vegetarian=true;}restaurants.push(p);}
-const categoryOverrides={'Radius':['American','Burgers','Pub & Bar'],'Coppolillo’s Italian Steakhouse':['Steakhouse','Italian'],'Tavern on Main':['Pub & Bar','American'],'Crown Brewing':['Pub & Bar'],'Off Square Brewing':['Pub & Bar','American'],'Bombers BBQ':['BBQ','American'],'Gelsosomo’s Pizzeria':['Pizza','Italian'],'Tomato Bar Pizza Bakery':['Pizza','Italian','Sandwiches & Subs'],'Battista’s Artisan Pizzeria':['Pizza','Italian'],'Koi Asian Bistro':['Chinese & Asian','Japanese & Sushi'],'Umi Sushi and Lounge':['Japanese & Sushi','Chinese & Asian'],'Three Monkeys Pub':['Pub & Bar','American'],'Prime Steakhouse':['Steakhouse','American'],'SUGO Italian Kitchen':['Italian','Pizza'],'Green is Good by Kate':['Vegan & Plant-Based','Healthy'],'Beggars Pizza':['Pizza','Italian'],'Lincoln Carryouts':['Sandwiches & Subs'],'White Hawk Country Club':['American'],'One13North':['American','Pub & Bar'],'Station 21 American Grill':['American','Burgers'],'Ramen District':['Japanese & Sushi','Boba Tea'],'Cafe Fresco':['Bakery & Coffee','Boba Tea','Desserts'],'Schoop’s Hamburgers':['Burgers','American','Breakfast & Brunch']};
-for(const r of restaurants){r.categories=[...new Set(categoryOverrides[r.name]||r.categories||[])];r.primary_category=r.categories[0]||null;r.secondary_categories=r.categories.slice(1);r.city_slug='crown-point';}
-const auditBatch1={"SUGO Italian Kitchen":{"address":"115 W Joliet St, Crown Point, IN 46307","hours":"Mon–Thu dinner from 4 PM; Fri–Sun noon–10 PM","hours_source":"https://sugocp.com/"},"Pappas Restaurant & Bar":{"weekly_hours":{"Mon":["07:30-20:00"],"Tue":["07:30-20:00"],"Wed":["07:30-20:00"],"Thu":["07:30-20:00"],"Fri":["07:30-20:00"],"Sat":["07:30-20:00"],"Sun":["07:30-20:00"]},"hours_source":"https://www.restaurantji.com/in/crown-point/pappas-restaurant-/","ordering_url":"https://pappascrownpoint.com/order"},"Refuge Cafe":{"phone":"219-333-2104","weekly_hours":{"Mon":["06:00-16:00"],"Tue":["06:00-16:00"],"Wed":["06:00-16:00"],"Thu":["06:00-16:00"],"Fri":["06:00-16:00"],"Sat":["07:00-15:00"],"Sun":["08:00-14:00"]},"hours_source":"https://restaurantguru.com/Refuge-Coffee-Crown-Point"},"Green Apple Pancake House":{"phone":"219-361-8612","weekly_hours":{"Mon":["07:00-14:00"],"Tue":["07:00-14:00"],"Wed":["07:00-14:00"],"Thu":["07:00-14:00"],"Fri":["07:00-14:00"],"Sat":["07:00-14:00"],"Sun":["07:00-14:00"]},"hours_source":"https://www.restaurantji.com/in/crown-point/green-apple-pancake-house-/"},"Eli’s Golden Apple":{"phone":"219-663-7060","weekly_hours":{"Mon":["06:00-21:00"],"Tue":["06:00-21:00"],"Wed":["06:00-21:00"],"Thu":["06:00-21:00"],"Fri":["06:00-21:00"],"Sat":["06:00-21:00"],"Sun":["06:00-20:00"]},"hours_source":"https://www.restaurantji.com/in/crown-point/elis-golden-apple-/"},"La Quesadilla Mexican Grill":{"weekly_hours":{"Mon":["11:00-21:00"],"Tue":["11:00-21:00"],"Wed":["11:00-21:00"],"Thu":["11:00-21:00"],"Fri":["11:00-22:00"],"Sat":["11:00-22:00"],"Sun":["11:00-21:00"]},"hours_source":"https://www.restaurantji.com/in/crown-point/la-quesadilla-mexican-grill-crown-point-/"},"Taco Depot":{"phone":"219-356-8600","website":"https://www.tacodepotin.com/","ordering_url":"https://tacodepotin.com/taco-depot/locations/","weekly_hours":{"Mon":["11:00-20:00"],"Tue":["11:00-20:00"],"Wed":["11:00-20:00"],"Thu":["11:00-21:00"],"Fri":["11:00-21:00"],"Sat":["11:00-21:00"],"Sun":[]},"hours_source":"https://www.restaurantji.com/in/crown-point/taco-depot-/"},"Casa Balbina":{"ubereats_url":"https://www.ubereats.com/store/casa-balbina/qpN_bVwmUTyl44b9r6ZJ8w","hours":"Sunday 7 AM–3 PM; weekday closing times vary across published sources. Call to confirm.","hours_source":"https://casa-balbina.com/crown-point"},"Nicky’s Gyros":{"phone":"219-663-8430","weekly_hours":{"Mon":["10:30-19:00"],"Tue":["10:30-19:00"],"Wed":["10:30-19:00"],"Thu":["10:30-19:00"],"Fri":["10:30-19:00"],"Sat":["11:00-16:00"],"Sun":[]},"hours_source":"https://www.restaurantji.com/in/crown-point/nickys-gyros-/"},"Jilly’s Boutique Cafe":{"phone":"773-949-7220","weekly_hours":{"Mon":[],"Tue":["08:00-16:00"],"Wed":["08:00-16:00"],"Thu":["08:00-16:00"],"Fri":["08:00-16:00"],"Sat":["08:00-16:00"],"Sun":["08:00-14:00"]},"hours_source":"https://toast.app/r/jillys-boutique-cafe-238-south-main-street/order"}};
-for(const r of restaurants)if(auditBatch1[r.name])Object.assign(r,auditBatch1[r.name],{profile_review_date:'2026-11-28'});
-const auditBatch2={"FLUID Coffee Roasters":{"weekly_hours":{"Mon":["06:00-18:00"],"Tue":["06:00-18:00"],"Wed":["06:00-18:00"],"Thu":["06:00-18:00"],"Fri":["06:00-18:00"],"Sat":["06:00-18:00"],"Sun":["07:00-17:00"]},"hours_source":"Business listing; official site confirms location","menu_url":"https://order.online/en-US/store/FLUIDCP-2240213","ordering_url":"https://order.online/en-US/store/FLUIDCP-2240213"},"Kaffa Cafe":{"weekly_hours":{"Mon":["07:00-19:00"],"Tue":["07:00-19:00"],"Wed":["07:00-19:00"],"Thu":["07:00-19:00"],"Fri":["07:00-19:00"],"Sat":["07:00-19:00"],"Sun":["08:00-19:00"]},"hours_source":"Google business listing","ordering_url":"https://thekaffacafe.com/order/kaffa-co-122-e-109th-ave","menu_url":"https://thekaffacafe.com/order/kaffa-co-122-e-109th-ave"},"Little Scouts Play Cafe":{"weekly_hours":null,"hours":"Open-play hours vary monthly. See official website for the current schedule."},"Café Ethne":{"approved":false,"weekly_hours":null,"closure_notice":"Church-campus café; public access not confirmed. Hidden pending confirmation."},"Schoop’s Hamburgers":{"weekly_hours":{"Mon":["07:00-20:00"],"Tue":["07:00-20:00"],"Wed":["07:00-20:00"],"Thu":["07:00-20:00"],"Fri":["07:00-20:00"],"Sat":["07:00-20:00"],"Sun":["07:00-20:00"]},"hours_source":"https://www.schoophamburgers.com/crown-point-indiana-menu","menu_url":"https://www.schoophamburgers.com/crown-point-indiana-menu"},"Pivot Lounge":{"weekly_hours":{"Mon":["14:30-21:00"],"Tue":["14:30-21:00"],"Wed":["14:30-21:00"],"Thu":["14:30-21:00"],"Fri":["14:30-21:00"],"Sat":["11:00-21:00"]},"hours_source":"https://pivotloungein.com/"},"Back Court Bar & Grill":{"menu_url":"https://bcbarcatering.com/bar-food-menu/","weekly_hours":null},"Fat Burrito":{"phone":"219-213-2382","website":"https://7f4636ecfbeb41b7b3d1626784b564c9.web.ordersave.com/","weekly_hours":{"Mon":[],"Tue":["10:00-21:00"],"Wed":["10:00-21:00"],"Thu":["10:00-21:00"],"Fri":["10:00-22:00"],"Sat":["10:00-22:00"],"Sun":["10:00-21:00"]},"hours_source":"Multiple matching business directories; not independently owner-confirmed","vegetarian":true},"Sweet Retreat Cake Boutique":{"phone":"219-281-7111","weekly_hours":null},"Back in Time Donuts & Creamery":{"weekly_hours":null,"hours":"Hours not confirmed; check before visiting."}};
-for(const r of restaurants)if(auditBatch2[r.name])Object.assign(r,auditBatch2[r.name],{profile_review_date:'2026-11-28'});
-const auditCorrections={"Radius":{"ordering_url":"https://online.skytab.com/21b87addacdef9bfa4f88d1e5a2e5a4a","menu_url":"https://radiusvalpo.com/menu/food/"},"Main Street Cafe":{"address":"111 S Main St, Crown Point, IN 46307","description":"Family diner serving Crown Point since 1971, with breakfast all day, scratch-made lunch dishes and dinner Thursday through Saturday. Its official menu advertises lemon rice soup daily."},"Coppolillo’s Italian Steakhouse":{"menu_url":"https://coppolillos.com/crown-point-menu/"},"Beck’s Crown Bakery":{"website":"https://www.beckscrownbakery.com/","phone":"219-663-4030"},"Carriage Court Pizza":{"menu_url":"https://carriagecourtpizza.hungerrush.com/Order/Menu/1","phone":"219-663-6551"},"Steamwhistle Coffee Roasters":{"website":"https://www.steamwhistlecoffee.com/","ordering_url":"https://www.steamwhistlecoffee.com/","ubereats_url":"https://www.ubereats.com/store/steamwhistle-coffee-roasters-crown-point/cfWR3diXWyKknxMHixUw0A"},"SUGO Italian Kitchen":{"ordering_url":"https://sugocp.com/order/sugocp"},"Martony’s Bar":{"phone":"219-310-8436"},"Lincoln Carryouts":{"menu_url":"https://order.online/store/lincoln-carry-outs-crown-point-24998428"}};
-for(const r of restaurants){if(auditCorrections[r.name])Object.assign(r,auditCorrections[r.name]);}
-const auditBatch4={"Tavern on Main":{"menu_url":"https://tavernonmaincp.com/menu/"},"Lucrezia Café":{"phone":"219-661-5829","ordering_url":"https://crownpoint.smartonlineorder.com/"},"One13North":{"ordering_url":"https://one13north.toast.site/order"},"Provecho Latin Provisions":{"ordering_url":"https://provechocp.com/order","menu_url":"https://provechocp.com/menu"},"Prime Steakhouse":{"phone":"219-663-7377","ordering_url":"https://direct.chownow.com/order/18082/locations/25914"},"Umi Sushi and Lounge":{"phone":"219-262-7652","ordering_url":"https://orderonlinemenu.com/UmiSushiandLounge"},"Culinary Misfits":{"phone":"219-281-2011","ordering_url":"https://culinarymisfits.toast.site/order"},"Square Roots":{"phone":"219-310-8322","vegetarian":true,"ordering_url":"https://squarerootscp.com/order"},"Crown Brewing":{"phone":"219-663-4545"},"Off Square Brewing":{"phone":"219-310-8898","menu_url":"https://offsquarebrewing.com/menu/"}};
-for(const r of restaurants)if(auditBatch4[r.name])Object.assign(r,auditBatch4[r.name],{profile_review_date:'2026-11-28'});
-const auditBatch5={"Gelsosomo’s Pizzeria":{"weekly_hours":{"Mon":["11:00-21:00"],"Tue":["11:00-21:00"],"Wed":["11:00-21:00"],"Thu":["11:00-21:00"],"Fri":["11:00-23:00"],"Sat":["11:00-22:00"],"Sun":["11:00-21:00"]},"hours_source":"https://www.gelscrownpoint.com/","ordering_url":"https://order.toasttab.com/online/gelsosomos-pizzeria","phone":"219-662-2828","menu_url":"https://www.gelscrownpoint.com/lunch-and-dinner-menu"},"Bombers BBQ":{"weekly_hours":{"Mon":["11:00-20:00"],"Tue":["11:00-20:00"],"Wed":["11:00-20:00"],"Thu":["11:00-20:00"],"Fri":["11:00-21:00"],"Sat":["11:00-21:00"],"Sun":["11:00-20:00"]},"hours_source":"https://bombersbbq.com/contact","phone":"219-613-4444","address":"35 W 112th Ave, Crown Point, IN 46307","menu_url":"https://bombersbbq.com/menus"},"Tomato Bar Pizza Bakery":{"ordering_url":"https://tomatobar.com/order/tomato-bar-pizza-bakery-crowne-point","ubereats_url":"https://www.ubereats.com/store/tomato-bar-crown-point/DFcjoL92UbWkgMU7tNzEwQ","address":"10547 Broadway, Crown Point, IN 46307"},"Battista’s Artisan Pizzeria":{"phone":"219-281-8706","website":"https://www.battistasartisanpizzeria.com/","ordering_url":"https://www.battistasartisanpizzeria.com/","menu_url":"https://www.battistasartisanpizzeria.com/"},"Lincoln Carryouts":{"menu_url":"https://www.total-takeout.com/order/restaurant/1569","ubereats_url":"https://www.ubereats.com/store/lincoln-carry-outs/fHpFw5CdTEGzcKPFJwiSpw","address":"1203 N Main St, Crown Point, IN 46307"},"Twelve Islands":{"phone":"219-663-5070","address":"114 S Main St, Crown Point, IN 46307"},"Station 21 American Grill":{"weekly_hours":{"Mon":["11:00-22:00"],"Tue":["11:00-22:00"],"Wed":["11:00-22:00"],"Thu":["11:00-22:00"],"Fri":["11:00-22:30"],"Sat":["11:00-22:30"],"Sun":["11:00-22:00"]},"hours_source":"https://www.station-21.com/","hours_notice":"Listed hours are kitchen hours; bar closes later.","phone":"219-661-0021","menu_url":"https://www.station-21.com/menu1","ordering_url":"https://order.toasttab.com/online/station-21-american-grill"},"Sip Coffee House":{"weekly_hours":{"Mon":["06:00-21:00"],"Tue":["06:00-21:00"],"Wed":["06:00-21:00"],"Thu":["06:00-21:00"],"Fri":["06:00-21:00"],"Sat":["06:00-21:00"],"Sun":["06:00-21:00"]},"hours_source":"https://sipcoffeehouse.squarespace.com/location","phone":"219-662-9165","address":"11 N Court St, Crown Point, IN 46307"},"Smalltown Coffee Company":{"website":"https://www.smalltown.coffee/","phone":"219-323-3948","address":"306 E Goldsborough St, Crown Point, IN 46307"},"Green is Good by Kate":{"ubereats_url":"https://www.ubereats.com/store/green-is-good-by-kate/VRSY4juPS_-4QllCabpdEA","vegetarian":true}};
-for(const r of restaurants)if(auditBatch5[r.name])Object.assign(r,auditBatch5[r.name],{profile_review_date:'2026-11-28'});
-const separateHours={"Station 21 American Grill":{"weekly_hours":{"Mon":["11:00-22:00"],"Tue":["11:00-22:00"],"Wed":["11:00-22:00"],"Thu":["11:00-22:00"],"Fri":["11:00-22:30"],"Sat":["11:00-22:30"],"Sun":["11:00-22:00"]},"bar_weekly_hours":{"Fri":["11:00-01:00"],"Sat":["11:00-01:00"]},"bar_hours_note":"Sunday–Thursday: 11 AM until last call (closing time varies). Friday–Saturday: 11 AM–1 AM. Late-night food menu starts at 9 PM Sunday–Thursday and 9:30 PM Friday–Saturday.","hours_source":"https://www.station-21.com/"},"Tavern on Main":{"weekly_hours":{"Mon":["11:00-22:00"],"Tue":["11:00-22:00"],"Wed":["11:00-22:00"],"Thu":["11:00-22:00"],"Fri":["11:00-23:00"],"Sat":["11:00-23:00"],"Sun":["11:00-21:00"]},"bar_weekly_hours":{"Mon":["11:00-00:00"],"Tue":["11:00-00:00"],"Wed":["11:00-00:00"],"Thu":["11:00-00:00"],"Fri":["11:00-02:00"],"Sat":["11:00-02:00"],"Sun":["11:00-00:00"]},"hours_source":"https://tavernonmaincp.com/about-us/"},"Public Bar & Rec":{"weekly_hours":{"Fri":["11:00-01:00"],"Sat":["10:00-01:00"]},"bar_weekly_hours":{"Mon":["11:00-00:00"],"Tue":["11:00-00:00"],"Wed":["11:00-00:00"],"Thu":["11:00-00:00"],"Fri":["11:00-02:00"],"Sat":["10:00-02:00"],"Sun":["10:00-00:00"]},"kitchen_hours_note":"Kitchen closes at 1 AM Friday and Saturday. Other kitchen closing times are not separately published.","hours_source":"https://publicbarandrec.com/"},"Bedarra Bar":{"weekly_hours":{"Mon":[],"Tue":["11:00-21:00"],"Wed":["11:00-21:00"],"Thu":["11:00-21:00"],"Fri":["11:00-23:00"],"Sat":["11:00-23:00"],"Sun":["10:30-15:30"]},"bar_weekly_hours":{"Mon":[],"Tue":["11:00-22:00"],"Wed":["11:00-22:00"],"Thu":["11:00-22:00"]},"bar_hours_note":"Friday–Sunday bar closing times are not separately confirmed.","hours_source":"https://bedarrabar.com/"}};
-for(const r of restaurants)if(separateHours[r.name])Object.assign(r,separateHours[r.name]);
-const auditBatch6={"Koi Asian Bistro":{"website":"https://koiasianbistro2999.com/","phone":"219-333-2999","address":"204 S Main St, Crown Point, IN 46307","weekly_hours":{"Mon":[],"Tue":["11:00-21:30"],"Wed":["11:00-21:30"],"Thu":["11:00-21:30"],"Fri":["11:00-22:00"],"Sat":["11:00-22:00"],"Sun":["11:00-21:30"]},"hours_source":"https://koiasianbistro2999.com/","doordash_url":"https://www.doordash.com/store/koi-asian-bistro-inc-crown-point-37223487/","ordering_url":null,"menu_url":null},"Three Monkeys Pub":{"website":"https://threemonkeyspub.com/","menu_url":"https://threemonkeyspub.com/menu/","address":"21 W 112th Ave, Crown Point, IN 46307","weekly_hours":{"Mon":["11:00-21:00"],"Tue":["11:00-21:00"],"Wed":["11:00-22:00"],"Thu":["11:00-22:00"],"Fri":["11:00-22:00"],"Sat":["11:00-22:00"],"Sun":["11:00-21:00"]},"bar_weekly_hours":{"Mon":["11:00-23:00"],"Tue":["11:00-23:00"],"Wed":["11:00-00:00"],"Thu":["11:00-00:00"],"Fri":["11:00-01:00"],"Sat":["11:00-01:00"],"Sun":["11:00-23:00"]},"hours_source":"https://threemonkeyspub.com/","description":"Adults-only (21+) neighborhood pub offering burgers, pub food and entertainment."},"Azucar":{"address":"105 N Main St, Crown Point, IN 46307","phone":"219-308-0506","description":"Downtown ice cream shop featuring Mexican-style frozen desserts, paletas and sorbets.","categories":["Desserts"],"primary_category":"Desserts","secondary_categories":[],"weekly_hours":null,"hours":null},"Parlor Doughnuts":{"address":"10537 Broadway, Crown Point, IN 46307","phone":"219-213-2509","weekly_hours":{"Mon":["06:00-17:00"],"Tue":["06:00-17:00"],"Wed":["06:00-17:00"],"Thu":["06:00-17:00"],"Fri":["06:00-17:00"],"Sat":["07:00-16:00"],"Sun":["07:00-16:00"]},"website":"https://www.parlordoughnuts.com/shops/crown-point-in","ordering_url":"https://parlordoughnuts.olo.com/menu/parlor-doughnuts-crown-point","hours_source":"https://www.parlordoughnuts.com/shops/crown-point-in"},"Sundae Funday":{"address":"928 S Court St, Crown Point, IN 46307","phone":"219-323-3106","doordash_url":"https://www.doordash.com/store/sundae-funday-cp-crown-point-26215752/","weekly_hours":null,"hours":null},"Mr. CheezyCakes Dessert and Snack Bar":{"address":"13 N Court St, Crown Point, IN 46307","phone":"219-213-2377","doordash_url":"https://www.doordash.com/store/mr.-cheezy-cakes-dessert-and-snack-bar-crown-point-30679159/","weekly_hours":null,"hours":null},"Jax’s Crown Town Grill":{"website":"https://www.jaxscrowntown.com/","address":"107 N Main St, Crown Point, IN 46307","phone":"219-661-1955","weekly_hours":{"Mon":["11:00-20:00"],"Tue":["11:00-20:00"],"Wed":["11:00-20:00"],"Thu":["11:00-20:00"],"Fri":["11:00-22:00"],"Sat":["11:00-22:00"],"Sun":["11:00-19:00"]},"hours_source":"https://www.jaxscrowntown.com/","menu_url":"https://www.jaxscrowntown.com/menu","ordering_url":"https://order.toasttab.com/online/jax-s-crown-town-grill-107-n-main-st-suite-c","categories":["American","Polish"],"primary_category":"American","secondary_categories":["Polish"]},"Ramen District":{"address":"1 Court House Square, Crown Point, IN 46307","phone":"219-213-2397","website":"https://ramendistrict.com/"},"Beggars Pizza":{"website":"https://www.beggarspizza.com/locations/crown-point","weekly_hours":{"Mon":["11:00-20:00"],"Tue":["11:00-20:00"],"Wed":["11:00-20:00"],"Thu":["11:00-20:00"],"Fri":["11:00-21:00"],"Sat":["11:00-21:00"],"Sun":["12:00-20:00"]},"hours_source":"https://www.beggarspizza.com/locations/crown-point","ubereats_url":"https://www.ubereats.com/store/beggars-pizza-crown-point/9IIxlw0qUvi6MZvVFu7xkg"},"Cafe Fresco":{"phone":"219-310-8078","weekly_hours":null,"hours":null}};
-for(const r of restaurants)if(auditBatch6[r.name])Object.assign(r,auditBatch6[r.name],{profile_review_date:'2026-11-28'});
-const auditBatch7={"Aurelio’s Pizza":{"ordering_url":"https://order.aureliospizza.com/c/aurelios/locations/crownpoint","hours_source":"https://www.aureliospizza.com/location/crown-point/","weekly_hours":{"Mon":["11:30-21:00"],"Tue":["11:30-21:00"],"Wed":["11:30-21:00"],"Thu":["11:30-21:00"],"Fri":["11:30-22:00"],"Sat":["11:30-22:00"],"Sun":["11:30-21:00"]},"hours_notice":"Carryout and delivery hours shown. Dining room opens at 4 PM Monday–Friday and 11:30 AM Saturday–Sunday.","description":"Regional family pizzeria established in 1959, offering dine-in, carryout, delivery and catering. Dining room opens at 4 PM Monday–Friday and 11:30 AM on weekends."},"Langel’s Pizza":{"ordering_url":"https://www.toasttab.com/langel-s-pizza-crown-point-new-1198-e-summit-street","hours_source":"https://www.langelspizza.com/location.php","weekly_hours":{"Mon":["11:00-21:00"],"Tue":["11:00-21:00"],"Wed":["11:00-21:00"],"Thu":["11:00-21:00"],"Fri":["11:00-22:00"],"Sat":["11:00-22:00"],"Sun":["11:00-21:00"]},"hours_notice":"Published pickup and delivery hours; current operator at this address needs confirmation."},"Pizza Cellar":{"menu_url":"https://www.pizzacellar.menu/menu-1.html","hours_source":"https://www.pizzacellar.menu/home.html","weekly_hours":{"Mon":["16:00-21:00"],"Tue":[],"Wed":["16:00-21:00"],"Thu":["16:00-21:00"],"Fri":["16:00-22:00"],"Sat":["16:00-22:00"],"Sun":["16:00-21:00"]}},"S&T Too":{"website":"https://home.sandtprovisions.com/","hours_source":"https://home.sandtprovisions.com/","weekly_hours":{"Mon":["08:00-17:00"],"Tue":["08:00-17:00"],"Wed":["08:00-17:00"],"Thu":["08:00-17:00"],"Fri":["08:00-17:00"],"Sat":["08:00-17:00"],"Sun":["08:00-17:00"]},"description":"Family-owned regional Italian specialty market offering pizza kits, Italian sausage, meatball mix, sauces and groceries for preparation at home."},"Pho Fusion + Jasmine Tea":{"menu_url":"https://www.phofusionjasminetea.com/shop","hours_source":"https://www.phofusionjasminetea.com/","weekly_hours":{"Mon":["11:00-20:00"],"Tue":["11:00-20:00"],"Wed":["11:00-20:00"],"Thu":["11:00-20:00"],"Fri":["11:00-20:00"],"Sat":["11:00-20:00"],"Sun":["11:00-19:00"]}},"China King":{"menu_url":"https://www.chinakingcrownpoint.com/","hours_source":"https://www.chinakingcrownpoint.com/","weekly_hours":{"Mon":["11:00-20:30"],"Tue":[],"Wed":["11:00-20:30"],"Thu":["11:00-20:30"],"Fri":["11:00-20:30"],"Sat":["11:00-20:30"],"Sun":["12:00-20:30"]},"description":"Downtown Chinese takeout restaurant serving noodles, fried rice and combination plates. Carryout orders close at 8 PM; closed Tuesdays."},"Court Street Burrito":{"hours_source":"https://www.ordercourtstreetburrito.com/Contact","weekly_hours":{"Mon":["11:00-21:00"],"Tue":["11:00-21:00"],"Wed":["11:00-21:00"],"Thu":["11:00-21:00"],"Fri":["11:00-22:00"],"Sat":["11:00-22:00"],"Sun":["11:00-21:00"]},"vegan":true,"vegetarian":true,"ubereats_url":"https://www.ubereats.com/store/court-st-burritos/I6n_U5k2QUOKttNuzc3lew","description":"Casual Mexican restaurant serving burritos, tacos, breakfast dishes and vegan and vegetarian options. Carryout closes earlier than business hours: 8:30 PM Mon–Thu, 9 PM Fri–Sat, 8 PM Sun."},"Santa Fe Restaurant & Bar":{"hours_source":"https://www.santaferestaurantandbar.com/contact","menu_url":"https://www.santaferestaurantandbar.com/","ordering_url":"https://santa-fe-2-crown-point.cloveronline.com/","doordash_url":null,"ubereats_url":null,"weekly_hours":{"Mon":["11:00-22:00"],"Tue":["11:00-22:00"],"Wed":["11:00-22:00"],"Thu":["11:00-22:00"],"Fri":["11:00-22:30"],"Sat":["11:00-22:30"],"Sun":["11:00-21:00"]}},"Fahrenheit Two Twelve":{"menu_url":"https://fht212.com/menu","ordering_url":"https://fht212.com/menu","hours_source":"https://fht212.com/","phone":"219-500-8765","weekly_hours":{"Mon":["11:00-21:00"],"Tue":["11:00-21:00"],"Wed":["11:00-21:00"],"Thu":["11:00-21:00"],"Fri":["11:00-21:30"],"Sat":["11:00-21:30"],"Sun":["08:00-20:00"]}},"Sandwich City & Olympic Imported Foods":{"menu_url":"https://sandwich-city.com/menu_pics.html","hours_source":"https://sandwich-city.com/","weekly_hours":{"Mon":["09:00-18:00"],"Tue":["09:00-18:00"],"Wed":["09:00-18:00"],"Thu":["09:00-18:00"],"Fri":["09:00-18:00"],"Sat":["09:00-18:00"],"Sun":[]}}};
-for(const r of restaurants)if(auditBatch7[r.name])Object.assign(r,auditBatch7[r.name],{profile_review_date:'2026-11-28'});
-const auditFinal={"White Hawk Country Club":{"phone":"219-661-2327","website":"https://www.whitehawkcountryclub.com/restaurant/","menu_url":"https://www.whitehawkcountryclub.com/restaurant/","hours_source":"https://www.whitehawkcountryclub.com/contact/","weekly_hours":{"Mon":[],"Tue":[],"Wed":["16:00-21:00"],"Thu":["11:00-21:00"],"Fri":["11:00-22:00"],"Sat":["11:00-22:00"],"Sun":["11:00-16:00"]},"date_hours":{"2026-12-24":[],"2026-12-25":[],"2026-12-31":["11:00-21:00"],"2027-01-01":[]},"hours":"Winter schedule Nov 1–Mar 31. Apr 1–Oct 31: Mon 4–9 PM; Tue–Thu 11 AM–9 PM; Fri–Sat 11 AM–10 PM; Sun 11 AM–4 PM.","holiday_hours":"Dec 26 opens at 4 PM; closing time not separately confirmed.","description":"River Rock Restaurant at White Hawk Country Club serves American dishes. The restaurant operates year-round with different winter and summer schedules; golf shop hours are separate."},"Bedarra Bar":{"phone":"219-323-3110","menu_url":"https://bedarrabar.com/menu","ordering_url":"https://bedarrabar.toast.site/order","ubereats_url":"https://www.ubereats.com/store/bedarra-bar-and-restaurant/wRG3Y0XVXOmoOcQI9MUFtw","weekly_hours":{"Mon":[],"Tue":["11:00-21:00"],"Wed":["11:00-21:00"],"Thu":["11:00-21:00"],"Fri":["11:00-22:00"],"Sat":["11:00-22:00"],"Sun":["10:30-15:30"]},"bar_weekly_hours":{"Mon":[],"Tue":["11:00-22:00"],"Wed":["11:00-22:00"],"Thu":["11:00-22:00"],"Fri":["11:00-23:00"],"Sat":["11:00-23:00"]},"bar_hours_note":"Sunday separate bar closing time not published. Official home and contact pages differ for Tuesday–Thursday; earlier kitchen closing time used.","hours_source":"https://bedarrabar.com/","description":"Adults-only (21+) cocktail bar with shareable plates, lunch, dinner and Sunday brunch."},"Public Bar & Rec":{"phone":"219-207-8006","menu_url":"https://publicbarandrec.com/food","hours_source":"https://publicbarandrec.com/","description":"Downtown recreation bar with duckpin bowling, sports simulators, darts, food and drinks. Families welcome until 9 PM."},"Buddy & Pal’s Place":{"website":"https://theoldmillpizza.com/","menu_url":"https://theoldmillpizza.com/menu/buddy-and-pals-crown-point-1198-east-summit-street","description":"Local sports bar and entertainment venue. Food served by adjacent Original Old Mill Pizza; dine-in orders placed with Buddy & Pal’s waitstaff.","weekly_hours":null,"hours":null},"Martony’s Bar":{"phone":"219-310-8436","weekly_hours":null,"hours":null},"Langel’s Pizza":{"approved":false,"weekly_hours":null,"hours":null,"closure_notice":"Hidden pending confirmation of current operator; Original Old Mill Pizza currently advertises this address."}};
-for(const r of restaurants)if(auditFinal[r.name])Object.assign(r,auditFinal[r.name]);
-if(!restaurants.some(r=>r.id==='cp-local-original-old-mill-pizza'))restaurants.push({"id":"cp-local-original-old-mill-pizza","name":"The Original Old Mill Pizza","categories":["Pizza","American","Sandwiches & Subs"],"primary_category":"Pizza","secondary_categories":["American","Sandwiches & Subs"],"city":"Crown Point","city_slug":"crown-point","approved":true,"is_example":false,"featured":false,"soup_enabled":false,"address":"1198 E Summit St, Crown Point, IN 46307","phone":"219-662-9999","website":"https://theoldmillpizza.com/","menu_url":"https://theoldmillpizza.com/menu/buddy-and-pals-crown-point-1198-east-summit-street","ordering_url":"https://theoldmillpizza.com/order/buddy-and-pals-crown-point-1198-east-summit-street","description":"Regional pizzeria serving pizzas, sandwiches, wings and pub favorites. Dine in at Buddy & Pal’s or order pickup and delivery from the adjacent location.","vegetarian":true});
-const contactAudit={"Steamwhistle Coffee Roasters":{"phone":"219-323-3530","phone_source":"https://visitindiana.in.gov/listing/steamwhistle-coffee-roasters/13315/","description":"Artisan coffee roaster and café near the Lake County Fairgrounds, specializing in organic and fair-trade coffees. Stop in for espresso drinks or freshly roasted coffee, or reserve the meeting room."},"Three Monkeys Pub":{"phone":"219-662-7000","phone_source":"https://threemonkeyspub.com/"},"Tomato Bar Pizza Bakery":{"phone":"219-333-2178","phone_source":"https://tomatobarpizza.com/locations/","description":"Regional pizzeria offering specialty craft pizzas, hoagies, salads and rotating craft beers. The Crown Point location offers drive-up pickup and a pet-friendly patio in warmer weather."},"Lincoln Carryouts":{"phone":"219-226-9972","phone_source":"https://www.restaurantji.com/in/crown-point/lincoln-carryouts-/","description":"Local sandwich shop serving classic deli sandwiches, burgers, Reubens and specialty combinations, including the U.S. Steel and Bunny Girl sandwiches."},"SUGO Italian Kitchen":{"description":"Italian restaurant on Crown Point’s historic Square featuring handmade pasta, stone-baked pizza, wine and handcrafted cocktails delivered through its distinctive overhead Vespista system."},"Back in Time Donuts & Creamery":{"description":"Independent downtown doughnut shop, ice cream parlor and coffee shop founded by local business owners. Current hours and telephone number have not been confirmed."}};
-for(const r of restaurants)if(contactAudit[r.name])Object.assign(r,contactAudit[r.name]);
-for(const r of restaurants){if(r.name==='SUGO Italian Kitchen'){r.phone='219-777-7846';r.phone_source='https://sugocp.com/catering--events';}if(r.name==='Back in Time Donuts & Creamery'){r.phone='219-213-2854';r.phone_source='https://usabusinesssearch.com/indiana/crown-point/bakeries/';}}
-for(const r of restaurants)if(r.name==='Coppolillo’s Italian Steakhouse'){r.featured=true;r.featured_rank=300;}
-const officialLinkAudit20261129={"Coppolillo’s Italian Steakhouse":{"menu_url":"https://coppolillos.com/crown-point-menu/","ordering_url":"https://order.toasttab.com/online/coppos-crown-point","ubereats_url":"https://www.ubereats.com/store/coppolillos-italian-steakhouse-crown-point/vZpjsajmXYyUu5OHuSsCnA"},"Radius":{"website":"https://radiusvalpo.com/locations/crown-point/","menu_url":"https://radiuscrownpoint.com/menus/","ordering_url":"https://online.skytab.com/21b87addacdef9bfa4f88d1e5a2e5a4a","address":"116 N Main St, Crown Point, IN 46307","phone":"219-213-2160","weekly_hours":{"Mon":["11:00-21:00"],"Tue":["11:00-21:00"],"Wed":["11:00-21:00"],"Thu":["11:00-21:00"],"Fri":["11:00-22:00"],"Sat":["11:00-22:00"],"Sun":["11:00-21:00"]}},"Main Street Cafe":{"menu_url":"https://mainstreetcafecp.com/menu/","ordering_url":"https://order.toasttab.com/online/main-street-cafe-111-n-main-st","address":"111 S Main St, Crown Point, IN 46307"},"Koi Asian Bistro":{"website":"https://www.koiasian.com/","menu_url":"https://order.koiasian.com/","ordering_url":"https://order.koiasian.com/"},"Carriage Court Pizza":{"website":"https://carriagecourtpizza.com/","menu_url":"https://carriagecourtpizza.com/menus/","ordering_url":"https://carriagecourtpizza.hungerrush.com/Order/Menu/1"},"Crown Brewing":{"menu_url":"https://carriagecourtpizza.com/menus/","ordering_url":"https://carriagecourtpizza.hungerrush.com/Order/Menu/1"},"SUGO Italian Kitchen":{"menu_url":"https://sugocp.com/sugo-launch-menu"},"Twelve Islands":{"menu_url":"https://www.google.com/maps/search/Twelve%2BIslands%2B114%2BS%2BMain%2BSt%2C%2BCrown%2BPoint","menu_source":"google"}};
-for(const r of restaurants)if(officialLinkAudit20261129[r.name])Object.assign(r,officialLinkAudit20261129[r.name]);
-const sourcedMenuReview20261129b={"Tavern on Main":{"ordering_url":"https://order.toasttab.com/online/tavern-on-main-crown-point-in-136-s-main-st-crown-point-in","menu_url":"https://tavernonmaincp.com/menu/","address":"136 S Main St, Crown Point, IN 46307","phone":"219-779-9377","weekly_hours":{"Mon":["11:00-22:00"],"Tue":["11:00-22:00"],"Wed":["11:00-22:00"],"Thu":["11:00-22:00"],"Fri":["11:00-23:00"],"Sat":["11:00-23:00"],"Sun":["11:00-21:00"]},"bar_weekly_hours":{"Mon":["11:00-00:00"],"Tue":["11:00-00:00"],"Wed":["11:00-00:00"],"Thu":["11:00-00:00"],"Fri":["11:00-02:00"],"Sat":["11:00-02:00"],"Sun":["11:00-00:00"]},"hours_source":"https://tavernonmaincp.com/menu/"},"Lucrezia Café":{"menu_url":"https://lucreziacafe.com/menus/","ordering_url":"https://crownpoint.smartonlineorder.com/","address":"302 S Main St, Crown Point, IN 46307","phone":"219-661-5829"},"One13North":{"menu_url":"https://one13north.com/menu/","ordering_url":"https://one13north.toast.site/order","address":"113 N Main St, Crown Point, IN 46307","phone":"219-663-0303","weekly_hours":{"Mon":["11:00-22:00"],"Tue":["11:00-22:00"],"Wed":["11:00-22:00"],"Thu":["11:00-22:00"],"Fri":["11:00-00:00"],"Sat":["11:00-00:00"],"Sun":["11:00-22:00"]},"hours_source":"https://one13north.com/"},"Provecho Latin Provisions":{"menu_url":"https://provechocp.com/menu","ordering_url":"https://provechocp.com/order"},"Culinary Misfits":{"website":"https://culinarymisfits.toast.site/","ordering_url":"https://culinarymisfits.toast.site/order","doordash_url":"https://www.doordash.com/store/culinary-misfits-crown-point-24934071/"},"Square Roots":{"menu_url":"https://squarerootscp.com/menu/","doordash_url":"https://www.doordash.com/store/square-roots-crown-point-24934834/","phone":"219-310-8322","address":"108 N Main St, Crown Point, IN 46307"},"Off Square Brewing":{"ordering_url":"https://online.skytab.com/8cde262fa88618f09747e11735d0bc09/order-settings","menu_url":"https://offsquarebrewing.com/menu/","phone":"219-310-8898","weekly_hours":{"Mon":["11:30-21:00"],"Tue":["11:30-21:00"],"Wed":["11:30-22:00"],"Thu":["11:30-22:00"],"Fri":["11:30-22:00"],"Sat":["11:30-22:00"],"Sun":["11:30-21:00"]},"hours_source":"https://offsquarebrewing.com/menu/"},"Umi Sushi and Lounge":{"ordering_url":"https://orderonlinemenu.com/UmiSushiandLounge","menu_url":"https://umisushiandlounge.com/menu/","phone":"219-262-7652","weekly_hours":{"Mon":[],"Tue":["12:00-22:00"],"Wed":["12:00-22:00"],"Thu":["12:00-22:00"],"Fri":["12:00-22:00"],"Sat":["12:00-22:00"],"Sun":["12:00-20:00"]},"hours_source":"https://umisushiandlounge.com/"},"Refuge Cafe":{"website":"https://www.refugecafe.co/","menu_url":"https://www.refugecafe.co/s/order?location=L9A1G0F1W4PXC","ordering_url":"https://www.refugecafe.co/s/order?location=L9A1G0F1W4PXC"},"Casa Balbina":{"menu_url":"https://order.online/store/casa-balbina-25705690","ordering_url":"https://casa-balbina.com/order-now"},"Pivot Lounge":{"menu_url":"https://pivotloungein.com/food-menu"},"Nicky’s Gyros":{"doordash_url":"https://www.doordash.com/store/nicky%27s-gyros-crown-point-41201865/"},"Taco Depot":{"ordering_url":"https://tacodepot.shop/menu/crown-point","menu_url":"https://tacodepot.shop/menu/crown-point"},"Steamwhistle Coffee Roasters":{"menu_url":"https://www.steamwhistlecoffee.com/"},"Bombers BBQ":{"menu_url":"https://bombersbbq.com/menus","ordering_url":"https://order.toasttab.com/online/bombers-bbq-crown-point-35-west-112th-avenue"},"Gelsosomo’s Pizzeria":{"menu_url":"https://www.gelscrownpoint.com/lunch-and-dinner-menu","ordering_url":"https://order.toasttab.com/online/gelsosomos-pizzeria"},"Battista’s Artisan Pizzeria":{"menu_url":"https://www.battistasartisanpizzeria.com/","ordering_url":"https://www.battistasartisanpizzeria.com/"}};
-for(const r of restaurants)if(sourcedMenuReview20261129b[r.name])Object.assign(r,sourcedMenuReview20261129b[r.name]);
-const officialReviewBatch3={"Prime Steakhouse":{"hours_source":"https://primesteakhousecp.com/","menu_url":"https://primesteakhousecp.com/menu/","ordering_url":"https://direct.chownow.com/order/18082/locations/25914"},"Tomato Bar Pizza Bakery":{"hours_source":"https://tomatobarpizza.com/contact-us/","menu_url":"https://tomatobarpizza.com/menu/","ordering_url":"https://tomatobar.com/order/tomato-bar-pizza-bakery-crowne-point"},"Station 21 American Grill":{"hours_source":"https://www.station-21.com/","bar_hours_note":"Sunday–Thursday: opens at 11 AM, closes at last call. Friday–Saturday: 11 AM–1 AM.","kitchen_hours_note":"Late-night menu begins at 9 PM Sunday–Thursday and 9:30 PM Friday–Saturday."},"Sip Coffee House":{"menu_url":"https://www.sipcoffeehousecafe.com/menu-1","doordash_url":"https://www.doordash.com/en/store/sip-coffee-house-crown-point-31188565/","hours_source":"https://www.sipcoffeehousecafe.com/location"},"Cafe Fresco":{"menu_url":"https://cafe-fresco.ueniweb.com/price-list/"},"Smalltown Coffee Company":{"hours_source":"https://www.smalltown.coffee/","description":"Local coffee bar and small-batch roastery at 306 E Goldsborough Street, serving espresso drinks and house-made sweet and savory pastries, including gluten-free scones."},"Green is Good by Kate":{"ubereats_url":"https://www.ubereats.com/store/green-is-good-by-kate/VRSY4juPS_-4QllCabpdEA"},"Beck’s Crown Bakery":{"description":"Family bakery serving Crown Point since 1969, with donuts, Danish, breads, buns, cupcakes, cake pops and custom cakes. Orders by phone at 219-663-4030 or in store."},"Three Monkeys Pub":{"hours_source":"https://threemonkeyspub.com/","description":"21-and-older neighborhood pub serving burgers, sandwiches and appetizers. Separate kitchen and bar hours; carryout orders by phone at 219-662-7000."},"White Hawk Country Club":{"menu_url":"https://www.whitehawkcountryclub.com/restaurant/"}};
-for(const r of restaurants)if(officialReviewBatch3[r.name])Object.assign(r,officialReviewBatch3[r.name]);
-const officialReviewBatch4={"Parlor Doughnuts":{"phone":"219-213-2509","weekly_hours":{"Mon":["06:00-17:00"],"Tue":["06:00-17:00"],"Wed":["06:00-17:00"],"Thu":["06:00-17:00"],"Fri":["06:00-17:00"],"Sat":["07:00-16:00"],"Sun":["07:00-16:00"]},"hours_source":"https://www.parlordoughnuts.com/shops/crown-point-in","ordering_url":"https://parlordoughnuts.olo.com/menu/parlor-doughnuts-crown-point"},"Beggars Pizza":{"weekly_hours":{"Mon":["11:00-20:00"],"Tue":["11:00-20:00"],"Wed":["11:00-20:00"],"Thu":["11:00-20:00"],"Fri":["11:00-21:00"],"Sat":["11:00-21:00"],"Sun":["12:00-20:00"]},"hours_source":"https://www.beggarspizza.com/locations/crown-point"},"Jax’s Crown Town Grill":{"phone":"219-661-1955","weekly_hours":{"Mon":["11:00-20:00"],"Tue":["11:00-20:00"],"Wed":["11:00-20:00"],"Thu":["11:00-20:00"],"Fri":["11:00-22:00"],"Sat":["11:00-22:00"],"Sun":["11:00-19:00"]},"hours_source":"https://www.jaxscrowntown.com/"},"Ramen District":{"phone":"219-213-2397","menu_url":"https://ramendistrict.com/menu/ramendistrict","ordering_url":"https://ramendistrict.com/order"},"Bedarra Bar":{"menu_url":"https://bedarrabar.com/menu","ordering_url":"https://bedarrabar.toast.site/order","hours_source":"https://bedarrabar.com/","bar_hours_note":"Tuesday–Thursday bar closes at 10 PM; Friday–Saturday dinner service until 11 PM. Official contact page differs; Sunday bar closing not confirmed."},"Lincoln Carryouts":{"address":"1203 N Main St, Crown Point, IN 46307","doordash_url":"https://www.doordash.com/en/store/lincoln-carry-outs-crown-point-crown-point-24998428/","ubereats_url":"https://www.ubereats.com/store/lincoln-carry-outs/fHpFw5CdTEGzcKPFJwiSpw"},"Sundae Funday":{"doordash_url":"https://www.doordash.com/store/sundae-funday-cp-crown-point-26215752/"},"Mr. CheezyCakes Dessert and Snack Bar":{"doordash_url":"https://www.doordash.com/store/mr.-cheezy-cakes-dessert-and-snack-bar-crown-point-30679159/"}};
-for(const r of restaurants)if(officialReviewBatch4[r.name])Object.assign(r,officialReviewBatch4[r.name]);
-const officialReviewBatch5={"Green Apple Pancake House":{"doordash_url":"https://www.doordash.com/store/green-apple-pancake-house-crown-point-37531253/","ubereats_url":"https://www.ubereats.com/store/green-apple-pancake-house-1312-n-main-st/2pE8tBM1SYyEMDx0MYEDRw"},"Eli’s Golden Apple":{"menu_url":"https://www.total-takeout.com/order/restaurant/elis-golden-apple-restaurant---cp-menu/1574"},"Pho Fusion + Jasmine Tea":{"menu_url":"https://www.phofusionjasminetea.com/shop","hours_source":"https://www.phofusionjasminetea.com/","doordash_url":"https://www.doordash.com/store/pho-fusion-%26-jasmine-tea-crown-point-429661/","ubereats_url":"https://www.ubereats.com/store/pho-fusion-%2B-jasmine-tea/Y1EHGUh5QM-V8lME-IGy3Q"},"La Quesadilla Mexican Grill":{"menu_url":"https://laqmex.com/locations-crown-point/","website":"https://laqmex.com/locations-crown-point/","phone":"219-226-4540","address":"10761 Broadway, Crown Point, IN 46307"},"Santa Fe Restaurant & Bar":{"ordering_url":"https://santa-fe-2-crown-point.cloveronline.com/","doordash_url":null,"ubereats_url":null,"hours_source":"https://www.santaferestaurantandbar.com/contact"},"China King":{"menu_url":"https://www.chinakingcrownpoint.com/order","ordering_url":"https://www.chinakingcrownpoint.com/order","hours_source":"https://www.chinakingcrownpoint.com/","hours_notice":"Carryout orders close at 8 PM; business closes at 8:30 PM. Closed Tuesdays."},"Sandwich City & Olympic Imported Foods":{"address":"1441 E Summit St, Crown Point, IN 46307","menu_url":"https://sandwich-city.com/menu_pics.html","hours_source":"https://sandwich-city.com/","description":"Old-school deli and imported food market offering gourmet sandwiches, paninis, salads, sides, desserts and homemade soups. The restaurant advertises lemon rice and chili daily plus two rotating soups. Phone and fax ordering available."},"Jilly’s Boutique Cafe":{"menu_url":"https://order.toasttab.com/online/jillys-boutique-cafe-238-south-main-street","ordering_url":"https://order.toasttab.com/online/jillys-boutique-cafe-238-south-main-street","phone":"773-949-7220"},"Sweet Retreat Cake Boutique":{"weekly_hours":null,"description":"Local cake boutique specializing in custom cakes and cupcakes for celebrations. Contact the bakery to confirm current hours and ordering arrangements."},"Public Bar & Rec":{"menu_url":"https://publicbarandrec.com/food","hours_source":"https://publicbarandrec.com/contact","bar_weekly_hours":{"Mon":["11:00-00:00"],"Tue":["11:00-00:00"],"Wed":["11:00-00:00"],"Thu":["11:00-00:00"],"Fri":["11:00-02:00"],"Sat":["10:00-02:00"],"Sun":["10:00-00:00"]},"weekly_hours":{"Fri":["11:00-01:00"],"Sat":["10:00-01:00"]},"kitchen_hours_note":"Kitchen closes at 1 AM Friday and Saturday. Separate kitchen hours on other days are not published; contact the restaurant."}};
-for(const r of restaurants)if(officialReviewBatch5[r.name])Object.assign(r,officialReviewBatch5[r.name]);
-const crownPointSeed=restaurants.map(r=>({...r,categories:[...r.categories]}));
+// Prelaunch candidates; verify ownership, operating status, and details before publication.
+const portageSeed=[
+  {
+    "id": "pt-1",
+    "name": "Bam Pizza Company",
+    "categories": [
+      "Pizza"
+    ],
+    "primary_category": "Pizza",
+    "address": "2556 Portage Mall, Portage, IN 46368",
+    "phone": "219-763-1767",
+    "website": null,
+    "city_slug": "portage",
+    "approved": true,
+    "is_example": false,
+    "featured": false,
+    "soup_enabled": false,
+    "verificationStatus": "candidate",
+    "address_source": "https://business.portageinchamber.com/list/ql/restaurants-food-beverages-21"
+  },
+  {
+    "id": "pt-2",
+    "name": "Big Time Burgers + Brew",
+    "categories": [
+      "Burgers"
+    ],
+    "primary_category": "Burgers",
+    "address": "2545 Promenade Way Suite 3, Portage, IN 46368",
+    "phone": "219-841-9984",
+    "website": null,
+    "city_slug": "portage",
+    "approved": true,
+    "is_example": false,
+    "featured": false,
+    "soup_enabled": false,
+    "verificationStatus": "candidate",
+    "address_source": "https://business.portageinchamber.com/list/ql/restaurants-food-beverages-21"
+  },
+  {
+    "id": "pt-3",
+    "name": "Cappo's",
+    "categories": [
+      "Italian"
+    ],
+    "primary_category": "Italian",
+    "address": "6656 US Highway 6, Portage, IN 46368",
+    "phone": "219-762-5563",
+    "website": null,
+    "city_slug": "portage",
+    "approved": true,
+    "is_example": false,
+    "featured": false,
+    "soup_enabled": false,
+    "verificationStatus": "candidate",
+    "address_source": "https://business.portageinchamber.com/list/ql/restaurants-food-beverages-21"
+  },
+  {
+    "id": "pt-4",
+    "name": "Dari-Dip",
+    "categories": [
+      "Ice Cream"
+    ],
+    "primary_category": "Ice Cream",
+    "address": "5469 Central Ave, Portage, IN 46368",
+    "phone": "219-763-7002",
+    "website": null,
+    "city_slug": "portage",
+    "approved": true,
+    "is_example": false,
+    "featured": false,
+    "soup_enabled": false,
+    "verificationStatus": "candidate",
+    "address_source": "https://business.portageinchamber.com/list/ql/restaurants-food-beverages-21"
+  },
+  {
+    "id": "pt-5",
+    "name": "El Charrito Mexican Grill",
+    "categories": [
+      "Mexican"
+    ],
+    "primary_category": "Mexican",
+    "address": "6291 Central Ave, Portage, IN 46368",
+    "phone": "219-841-9466",
+    "website": null,
+    "city_slug": "portage",
+    "approved": true,
+    "is_example": false,
+    "featured": false,
+    "soup_enabled": false,
+    "verificationStatus": "candidate",
+    "address_source": "https://business.portageinchamber.com/list/ql/restaurants-food-beverages-21"
+  },
+  {
+    "id": "pt-6",
+    "name": "Meraki Greek Street Food",
+    "categories": [
+      "Greek"
+    ],
+    "primary_category": "Greek",
+    "address": "3378 Willowcreek Rd, Portage, IN 46368",
+    "phone": null,
+    "website": null,
+    "city_slug": "portage",
+    "approved": true,
+    "is_example": false,
+    "featured": false,
+    "soup_enabled": false,
+    "verificationStatus": "candidate",
+    "address_source": "https://business.portageinchamber.com/list/ql/restaurants-food-beverages-21"
+  },
+  {
+    "id": "pt-7",
+    "name": "Moods Bar",
+    "categories": [
+      "Pub & Bar"
+    ],
+    "primary_category": "Pub & Bar",
+    "address": "2548 Portage Mall, Portage, IN 46368",
+    "phone": "219-762-7305",
+    "website": null,
+    "city_slug": "portage",
+    "approved": true,
+    "is_example": false,
+    "featured": false,
+    "soup_enabled": false,
+    "verificationStatus": "candidate",
+    "address_source": "https://business.portageinchamber.com/list/ql/restaurants-food-beverages-21"
+  },
+  {
+    "id": "pt-8",
+    "name": "Nutrition Kitchen",
+    "categories": [
+      "Healthy"
+    ],
+    "primary_category": "Healthy",
+    "address": "3100 Willowcreek Rd, Portage, IN 46368",
+    "phone": "219-762-9622",
+    "website": null,
+    "city_slug": "portage",
+    "approved": true,
+    "is_example": false,
+    "featured": false,
+    "soup_enabled": false,
+    "verificationStatus": "candidate",
+    "address_source": "https://business.portageinchamber.com/list/ql/restaurants-food-beverages-21"
+  },
+  {
+    "id": "pt-9",
+    "name": "On the Roxx / Decibels",
+    "categories": [
+      "Pub & Bar"
+    ],
+    "primary_category": "Pub & Bar",
+    "address": "2522 Portage Mall, Portage, IN 46368",
+    "phone": "219-763-7300",
+    "website": null,
+    "city_slug": "portage",
+    "approved": true,
+    "is_example": false,
+    "featured": false,
+    "soup_enabled": false,
+    "verificationStatus": "candidate",
+    "address_source": "https://business.portageinchamber.com/list/ql/restaurants-food-beverages-21"
+  },
+  {
+    "id": "pt-10",
+    "name": "Orbar BBQ",
+    "categories": [
+      "BBQ"
+    ],
+    "primary_category": "BBQ",
+    "address": "6481 Melton Rd, Portage, IN 46368",
+    "phone": "219-262-0001",
+    "website": null,
+    "city_slug": "portage",
+    "approved": true,
+    "is_example": false,
+    "featured": false,
+    "soup_enabled": false,
+    "verificationStatus": "candidate",
+    "address_source": "https://business.portageinchamber.com/list/ql/restaurants-food-beverages-21"
+  },
+  {
+    "id": "pt-11",
+    "name": "PA's Chicken Express",
+    "categories": [
+      "Chicken"
+    ],
+    "primary_category": "Chicken",
+    "address": "2803 Monnier St, Portage, IN 46368",
+    "phone": "219-786-1045",
+    "website": null,
+    "city_slug": "portage",
+    "approved": true,
+    "is_example": false,
+    "featured": false,
+    "soup_enabled": false,
+    "verificationStatus": "candidate",
+    "address_source": "https://business.portageinchamber.com/list/ql/restaurants-food-beverages-21"
+  },
+  {
+    "id": "pt-12",
+    "name": "Pop's Italian Beef & Sausage",
+    "categories": [
+      "Sandwiches & Subs"
+    ],
+    "primary_category": "Sandwiches & Subs",
+    "address": "6475 US Highway 6, Portage, IN 46368",
+    "phone": null,
+    "website": null,
+    "city_slug": "portage",
+    "approved": true,
+    "is_example": false,
+    "featured": false,
+    "soup_enabled": false,
+    "verificationStatus": "candidate",
+    "address_source": "https://business.portageinchamber.com/list/ql/restaurants-food-beverages-21"
+  },
+  {
+    "id": "pt-13",
+    "name": "Schoop's Hamburgers",
+    "categories": [
+      "Burgers"
+    ],
+    "primary_category": "Burgers",
+    "address": "3285 Willowcreek Rd, Portage, IN 46368",
+    "phone": "219-763-1410",
+    "website": null,
+    "city_slug": "portage",
+    "approved": true,
+    "is_example": false,
+    "featured": false,
+    "soup_enabled": false,
+    "verificationStatus": "candidate",
+    "address_source": "https://business.portageinchamber.com/list/ql/restaurants-food-beverages-21"
+  },
+  {
+    "id": "pt-14",
+    "name": "Super Scoops Ice Cream",
+    "categories": [
+      "Ice Cream"
+    ],
+    "primary_category": "Ice Cream",
+    "address": "2556 Portage Mall, Portage, IN 46368",
+    "phone": "219-763-1767",
+    "website": null,
+    "city_slug": "portage",
+    "approved": true,
+    "is_example": false,
+    "featured": false,
+    "soup_enabled": false,
+    "verificationStatus": "candidate",
+    "address_source": "https://business.portageinchamber.com/list/ql/restaurants-food-beverages-21"
+  },
+  {
+    "id": "pt-15",
+    "name": "Teazentea",
+    "categories": [
+      "Boba Tea"
+    ],
+    "primary_category": "Boba Tea",
+    "address": "6502 US Highway 6, Portage, IN 46368",
+    "phone": null,
+    "website": null,
+    "city_slug": "portage",
+    "approved": true,
+    "is_example": false,
+    "featured": false,
+    "soup_enabled": false,
+    "verificationStatus": "candidate",
+    "address_source": "https://business.portageinchamber.com/list/ql/restaurants-food-beverages-21"
+  },
+  {
+    "id": "pt-16",
+    "name": "Texas Corral",
+    "categories": [
+      "Steakhouse"
+    ],
+    "primary_category": "Steakhouse",
+    "address": "5880 US Highway 6, Portage, IN 46368",
+    "phone": "219-764-7515",
+    "website": null,
+    "city_slug": "portage",
+    "approved": true,
+    "is_example": false,
+    "featured": false,
+    "soup_enabled": false,
+    "verificationStatus": "candidate",
+    "address_source": "https://business.portageinchamber.com/list/ql/restaurants-food-beverages-21"
+  },
+  {
+    "id": "pt-17",
+    "name": "The Social Goat",
+    "categories": [
+      "Pub & Bar"
+    ],
+    "primary_category": "Pub & Bar",
+    "address": "2542 Portage Mall, Portage, IN 46368",
+    "phone": "219-764-4995",
+    "website": null,
+    "city_slug": "portage",
+    "approved": true,
+    "is_example": false,
+    "featured": false,
+    "soup_enabled": false,
+    "verificationStatus": "candidate",
+    "address_source": "https://business.portageinchamber.com/list/ql/restaurants-food-beverages-21"
+  },
+  {
+    "id": "pt-18",
+    "name": "Tocayos Express Mexican Food",
+    "categories": [
+      "Mexican"
+    ],
+    "primary_category": "Mexican",
+    "address": "6652 US Highway 6, Portage, IN 46368",
+    "phone": null,
+    "website": null,
+    "city_slug": "portage",
+    "approved": true,
+    "is_example": false,
+    "featured": false,
+    "soup_enabled": false,
+    "verificationStatus": "candidate",
+    "address_source": "https://business.portageinchamber.com/list/ql/restaurants-food-beverages-21"
+  },
+  {
+    "id": "pt-19",
+    "name": "Tate's Place",
+    "categories": [
+      "Breakfast & Brunch"
+    ],
+    "primary_category": "Breakfast & Brunch",
+    "address": null,
+    "phone": null,
+    "website": null,
+    "city_slug": "portage",
+    "approved": true,
+    "is_example": false,
+    "featured": false,
+    "soup_enabled": false,
+    "verificationStatus": "candidate",
+    "address_source": "https://www.restaurantji.com/in/portage/"
+  },
+  {
+    "id": "pt-20",
+    "name": "Blueberry Hill Pancake House",
+    "categories": [
+      "Breakfast & Brunch"
+    ],
+    "primary_category": "Breakfast & Brunch",
+    "address": null,
+    "phone": null,
+    "website": null,
+    "city_slug": "portage",
+    "approved": true,
+    "is_example": false,
+    "featured": false,
+    "soup_enabled": false,
+    "verificationStatus": "candidate",
+    "address_source": "https://www.restaurantji.com/in/portage/"
+  },
+  {
+    "id": "pt-21",
+    "name": "Fuji Japanese Restaurant",
+    "categories": [
+      "Japanese & Sushi"
+    ],
+    "primary_category": "Japanese & Sushi",
+    "address": "5942 US Highway 6, Portage, IN 46368",
+    "phone": null,
+    "website": null,
+    "city_slug": "portage",
+    "approved": true,
+    "is_example": false,
+    "featured": false,
+    "soup_enabled": false,
+    "verificationStatus": "candidate",
+    "address_source": "https://www.restaurantji.com/in/portage/"
+  },
+  {
+    "id": "pt-22",
+    "name": "Marina Shores Yacht Club",
+    "categories": [
+      "American"
+    ],
+    "primary_category": "American",
+    "address": null,
+    "phone": null,
+    "website": null,
+    "city_slug": "portage",
+    "approved": true,
+    "is_example": false,
+    "featured": false,
+    "soup_enabled": false,
+    "verificationStatus": "candidate",
+    "address_source": "https://www.restaurantji.com/in/portage/"
+  },
+  {
+    "id": "pt-23",
+    "name": "Teatery",
+    "categories": [
+      "Boba Tea"
+    ],
+    "primary_category": "Boba Tea",
+    "address": null,
+    "phone": null,
+    "website": null,
+    "city_slug": "portage",
+    "approved": true,
+    "is_example": false,
+    "featured": false,
+    "soup_enabled": false,
+    "verificationStatus": "candidate",
+    "address_source": "https://www.restaurantji.com/in/portage/"
+  },
+  {
+    "id": "pt-24",
+    "name": "Beijing Chinese Restaurant",
+    "categories": [
+      "Chinese & Asian"
+    ],
+    "primary_category": "Chinese & Asian",
+    "address": "6214 US Highway 6, Portage, IN 46368",
+    "phone": null,
+    "website": null,
+    "city_slug": "portage",
+    "approved": true,
+    "is_example": false,
+    "featured": false,
+    "soup_enabled": false,
+    "verificationStatus": "candidate",
+    "address_source": "https://www.restaurantji.com/in/portage/"
+  },
+  {
+    "id": "pt-25",
+    "name": "Power Nutrition",
+    "categories": [
+      "Healthy"
+    ],
+    "primary_category": "Healthy",
+    "address": null,
+    "phone": null,
+    "website": null,
+    "city_slug": "portage",
+    "approved": true,
+    "is_example": false,
+    "featured": false,
+    "soup_enabled": false,
+    "verificationStatus": "candidate",
+    "address_source": "https://www.restaurantji.com/in/portage/"
+  },
+  {
+    "id": "pt-26",
+    "name": "Rosewood Family Restaurant",
+    "categories": [
+      "Family Dining"
+    ],
+    "primary_category": "Family Dining",
+    "address": null,
+    "phone": null,
+    "website": null,
+    "city_slug": "portage",
+    "approved": true,
+    "is_example": false,
+    "featured": false,
+    "soup_enabled": false,
+    "verificationStatus": "candidate",
+    "address_source": "https://www.restaurantji.com/in/portage/"
+  },
+  {
+    "id": "pt-27",
+    "name": "Stone Quarry Lounge",
+    "categories": [
+      "Pub & Bar"
+    ],
+    "primary_category": "Pub & Bar",
+    "address": null,
+    "phone": null,
+    "website": null,
+    "city_slug": "portage",
+    "approved": true,
+    "is_example": false,
+    "featured": false,
+    "soup_enabled": false,
+    "verificationStatus": "candidate",
+    "address_source": "https://www.restaurantji.com/in/portage/"
+  },
+  {
+    "id": "pt-28",
+    "name": "Shenanigans",
+    "categories": [
+      "Pub & Bar"
+    ],
+    "primary_category": "Pub & Bar",
+    "address": null,
+    "phone": null,
+    "website": null,
+    "city_slug": "portage",
+    "approved": true,
+    "is_example": false,
+    "featured": false,
+    "soup_enabled": false,
+    "verificationStatus": "candidate",
+    "address_source": "https://www.restaurantji.com/in/portage/"
+  },
+  {
+    "id": "pt-29",
+    "name": "J & J's Pizza Shack",
+    "categories": [
+      "Pizza"
+    ],
+    "primary_category": "Pizza",
+    "address": "6275 Central Ave, Portage, IN 46368",
+    "phone": "219-763-6767",
+    "website": "https://jjspizzashack.com",
+    "city_slug": "portage",
+    "approved": true,
+    "is_example": false,
+    "featured": false,
+    "soup_enabled": false,
+    "verificationStatus": "candidate",
+    "address_source": "https://www.restaurantji.com/in/portage/"
+  },
+  {
+    "id": "pt-30",
+    "name": "El Pueblo Mexican Restaurant",
+    "categories": [
+      "Mexican"
+    ],
+    "primary_category": "Mexican",
+    "address": null,
+    "phone": null,
+    "website": "https://elpuebloportageindiana.com",
+    "city_slug": "portage",
+    "approved": true,
+    "is_example": false,
+    "featured": false,
+    "soup_enabled": false,
+    "verificationStatus": "candidate",
+    "address_source": "https://www.restaurantji.com/in/portage/"
+  },
+  {
+    "id": "pt-31",
+    "name": "Rusty Nail Sports Bar & Grill",
+    "categories": [
+      "Pub & Bar"
+    ],
+    "primary_category": "Pub & Bar",
+    "address": null,
+    "phone": null,
+    "website": null,
+    "city_slug": "portage",
+    "approved": true,
+    "is_example": false,
+    "featured": false,
+    "soup_enabled": false,
+    "verificationStatus": "candidate",
+    "address_source": "https://www.restaurantji.com/in/portage/"
+  },
+  {
+    "id": "pt-32",
+    "name": "Jade Garden",
+    "categories": [
+      "Chinese & Asian"
+    ],
+    "primary_category": "Chinese & Asian",
+    "address": null,
+    "phone": null,
+    "website": null,
+    "city_slug": "portage",
+    "approved": true,
+    "is_example": false,
+    "featured": false,
+    "soup_enabled": false,
+    "verificationStatus": "candidate",
+    "address_source": "https://www.restaurantji.com/in/portage/"
+  },
+  {
+    "id": "pt-33",
+    "name": "La Cabaña",
+    "categories": [
+      "Mexican"
+    ],
+    "primary_category": "Mexican",
+    "address": null,
+    "phone": null,
+    "website": null,
+    "city_slug": "portage",
+    "approved": true,
+    "is_example": false,
+    "featured": false,
+    "soup_enabled": false,
+    "verificationStatus": "candidate",
+    "address_source": "https://www.restaurantji.com/in/portage/"
+  },
+  {
+    "id": "pt-34",
+    "name": "Cinco de Mayo Mexican Bar & Grill",
+    "categories": [
+      "Mexican"
+    ],
+    "primary_category": "Mexican",
+    "address": "3380 Willowcreek Rd, Portage, IN 46368",
+    "phone": null,
+    "website": null,
+    "city_slug": "portage",
+    "approved": true,
+    "is_example": false,
+    "featured": false,
+    "soup_enabled": false,
+    "verificationStatus": "candidate",
+    "address_source": "https://www.restaurantji.com/in/portage/"
+  },
+  {
+    "id": "pt-35",
+    "name": "Aurelio's Pizza",
+    "categories": [
+      "Pizza"
+    ],
+    "primary_category": "Pizza",
+    "address": null,
+    "phone": null,
+    "website": null,
+    "city_slug": "portage",
+    "approved": true,
+    "is_example": false,
+    "featured": false,
+    "soup_enabled": false,
+    "verificationStatus": "candidate",
+    "address_source": "https://www.restaurantji.com/in/portage/"
+  },
+  {
+    "id": "pt-36",
+    "name": "Andy's Red Hots",
+    "categories": [
+      "American"
+    ],
+    "primary_category": "American",
+    "address": null,
+    "phone": null,
+    "website": null,
+    "city_slug": "portage",
+    "approved": true,
+    "is_example": false,
+    "featured": false,
+    "soup_enabled": false,
+    "verificationStatus": "candidate",
+    "address_source": "https://www.restaurantji.com/in/portage/"
+  },
+  {
+    "id": "pt-37",
+    "name": "Mark O's Bar & Grill",
+    "categories": [
+      "Pub & Bar"
+    ],
+    "primary_category": "Pub & Bar",
+    "address": null,
+    "phone": null,
+    "website": null,
+    "city_slug": "portage",
+    "approved": true,
+    "is_example": false,
+    "featured": false,
+    "soup_enabled": false,
+    "verificationStatus": "candidate",
+    "address_source": "https://www.restaurantji.com/in/portage/"
+  },
+  {
+    "id": "pt-38",
+    "name": "Mexico Lindo Mexican Restaurant Bar & Grill",
+    "categories": [
+      "Mexican"
+    ],
+    "primary_category": "Mexican",
+    "address": "5908 US Highway 6, Portage, IN 46368",
+    "phone": null,
+    "website": null,
+    "city_slug": "portage",
+    "approved": true,
+    "is_example": false,
+    "featured": false,
+    "soup_enabled": false,
+    "verificationStatus": "candidate",
+    "address_source": "https://www.restaurantji.com/in/portage/"
+  },
+  {
+    "id": "pt-39",
+    "name": "First Wok",
+    "categories": [
+      "Chinese & Asian"
+    ],
+    "primary_category": "Chinese & Asian",
+    "address": null,
+    "phone": null,
+    "website": null,
+    "city_slug": "portage",
+    "approved": true,
+    "is_example": false,
+    "featured": false,
+    "soup_enabled": false,
+    "verificationStatus": "candidate",
+    "address_source": "https://www.restaurantji.com/in/portage/"
+  },
+  {
+    "id": "pt-40",
+    "name": "Gelsosomo's Pizzeria",
+    "categories": [
+      "Pizza"
+    ],
+    "primary_category": "Pizza",
+    "address": null,
+    "phone": null,
+    "website": "https://gelpizza.com/portage",
+    "city_slug": "portage",
+    "approved": true,
+    "is_example": false,
+    "featured": false,
+    "soup_enabled": false,
+    "verificationStatus": "candidate",
+    "address_source": "https://www.restaurantji.com/in/portage/"
+  },
+  {
+    "id": "pt-41",
+    "name": "Great Wall Buffet",
+    "categories": [
+      "Chinese & Asian"
+    ],
+    "primary_category": "Chinese & Asian",
+    "address": "5920 US Highway 6, Portage, IN 46368",
+    "phone": null,
+    "website": null,
+    "city_slug": "portage",
+    "approved": true,
+    "is_example": false,
+    "featured": false,
+    "soup_enabled": false,
+    "verificationStatus": "candidate",
+    "address_source": "https://www.restaurantji.com/in/portage/"
+  },
+  {
+    "id": "pt-42",
+    "name": "Portage House of Pancakes",
+    "categories": [
+      "Breakfast & Brunch"
+    ],
+    "primary_category": "Breakfast & Brunch",
+    "address": "5900 US Highway 6, Portage, IN 46368",
+    "phone": null,
+    "website": null,
+    "city_slug": "portage",
+    "approved": true,
+    "is_example": false,
+    "featured": false,
+    "soup_enabled": false,
+    "verificationStatus": "candidate",
+    "address_source": "https://www.restaurantji.com/in/portage/"
+  }
+];
+const crownPointSeed=portageSeed;

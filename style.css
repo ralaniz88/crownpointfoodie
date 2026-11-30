@@ -107,3 +107,6 @@ body.cp-prelaunch-open{overflow:hidden}#cp-prelaunch-dialog{position:fixed;inset
 #profile-content .dietary-profile .button{font-size:13px;padding:8px 12px;margin-top:8px}
 #profile-content .menu-allergy-note{font-size:12px;line-height:1.5;color:#62675d;border-top:1px solid #ded8ca;padding-top:12px;margin:16px 0 0;scroll-margin-top:90px}
 #profile-content .menu-allergy-note strong{font-size:12px;font-weight:700;display:block;margin-bottom:3px}
+
+/* City promotion navigation: charcoal complements the red city palette. */
+.promo-more.button{background:#292929;color:#fff;border-color:#292929}.promo-more.button:hover{background:#414141;border-color:#414141}.promo-more.button:focus-visible{outline:3px solid #a77843;outline-offset:3px}

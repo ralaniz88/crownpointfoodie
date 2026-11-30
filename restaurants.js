@@ -661,7 +661,7 @@ const portageSeed=[
     ],
     "primary_category": "Boba Tea",
     "address": "6502 US Highway 6, Portage, IN 46368",
-    "phone": null,
+    "phone": "219-706-9927",
     "website": "https://ec7a66b179d1c8f4b1003de8513237d5d3322b93.web.ordersave.com/portage",
     "city_slug": "portage",
     "approved": true,
@@ -672,9 +672,33 @@ const portageSeed=[
     "address_source": "https://business.portageinchamber.com/list/ql/restaurants-food-beverages-21",
     "menu_url": "https://www.ubereats.com/store/teazentea/-XqnxOPdUO-agPn-axJ3Jw",
     "ubereats_url": "https://www.ubereats.com/store/teazentea/-XqnxOPdUO-agPn-axJ3Jw",
-    "description": "Bubble tea shop offering milk teas and specialty tea drinks. Choose from the drink menu for a refreshing stop or order through delivery where available.",
+    "description": "Bubble tea and coffee shop serving Taiwanese-style milk teas, matcha, fruit teas, smoothies, slushies and Vietnamese-style coffee. Customize sweetness and toppings, or pair a drink with pandan or ube waffles. Takeout and delivery available.",
     "profile_review_date": "2026-11-29",
-    "hours_notice": "Regular hours not verified; check directly."
+    "hours_notice": "Published listings differ on closing time; confirm directly before visiting.",
+    "weekly_hours": {
+      "Mon": [
+        "11:00-20:00"
+      ],
+      "Tue": [
+        "11:00-20:00"
+      ],
+      "Wed": [
+        "11:00-20:00"
+      ],
+      "Thu": [
+        "11:00-20:00"
+      ],
+      "Fri": [
+        "11:00-20:00"
+      ],
+      "Sat": [
+        "11:00-20:00"
+      ],
+      "Sun": [
+        "11:00-20:00"
+      ]
+    },
+    "hours_source": "https://maps.roadtrippers.com/us/portage-in/food-drink/teazentea-portage"
   },
   {
     "id": "pt-16",

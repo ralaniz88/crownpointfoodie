@@ -2049,6 +2049,49 @@ const portageSeed=[
     "hours_source": "https://santinisportage.com/",
     "hours_notice": "Dine-in Fri–Mon; carryout and delivery six days a week. Call to order.",
     "description": "A Northwest Indiana pizzeria with roots dating to 1948, serving thin-crust pizza, house-roasted Italian beef, fried chicken, pasta, homemade soups and appetizers. Offers carryout, delivery and catering, with dine-in on selected days."
+  },
+  {
+    "name": "Beyond Borders Cafe & Lounge",
+    "address": "6280 W Main St Ste A, Portage, IN 46368",
+    "phone": "815-302-5405",
+    "categories": [
+      "Bakery & Coffee"
+    ],
+    "primary_category": "Bakery & Coffee",
+    "weekly_hours": {
+      "Mon": [
+        "06:30-21:00"
+      ],
+      "Tue": [
+        "06:30-21:00"
+      ],
+      "Wed": [
+        "06:30-21:00"
+      ],
+      "Thu": [
+        "06:00-21:00"
+      ],
+      "Fri": [
+        "06:30-22:00"
+      ],
+      "Sat": [
+        "06:30-23:00"
+      ],
+      "Sun": [
+        "08:00-17:00"
+      ]
+    },
+    "hours_source": "https://www.google.com/maps/search/?api=1&query=Beyond+Borders+Cafe+Lounge+Portage+IN",
+    "description": "Located at Founders Square in downtown Portage, Beyond Borders Cafe & Lounge brings globally inspired coffee, handcrafted espresso drinks, seasonal beverages, pastries and light fare to a welcoming neighborhood gathering space.",
+    "city_slug": "portage",
+    "approved": true,
+    "is_example": false,
+    "featured": false,
+    "soup_enabled": false,
+    "verificationStatus": "researched",
+    "profile_review_date": "2026-11-29",
+    "address_source": "https://business.portageinchamber.com/list/category/restaurants-74",
+    "id": "pt-45"
   }
 ];
 const crownPointSeed=portageSeed;

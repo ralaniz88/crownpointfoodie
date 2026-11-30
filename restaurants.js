@@ -1167,19 +1167,48 @@ const portageSeed=[
     "id": "pt-31",
     "name": "Rusty Nail Sports Bar & Grill",
     "categories": [
-      "Pub & Bar"
+      "Pub & Bar",
+      "American",
+      "Burgers"
     ],
     "primary_category": "Pub & Bar",
-    "address": null,
-    "phone": null,
+    "address": "2420 Dombey Rd, Portage, IN 46368",
+    "phone": "219-850-4675",
     "website": null,
     "city_slug": "portage",
     "approved": true,
     "is_example": false,
     "featured": false,
     "soup_enabled": false,
-    "verificationStatus": "candidate",
-    "address_source": "https://www.restaurantji.com/in/portage/"
+    "verificationStatus": "researched",
+    "address_source": "https://www.restaurantji.com/in/portage/",
+    "menu_url": "https://www.restaurantji.com/in/portage/rusty-nail-sports-bar-and-grill-/",
+    "weekly_hours": {
+      "Mon": [
+        "09:00-03:00"
+      ],
+      "Tue": [
+        "09:00-03:00"
+      ],
+      "Wed": [
+        "09:00-03:00"
+      ],
+      "Thu": [
+        "09:00-03:00"
+      ],
+      "Fri": [
+        "09:00-03:00"
+      ],
+      "Sat": [
+        "09:00-03:00"
+      ],
+      "Sun": [
+        "09:00-03:00"
+      ]
+    },
+    "hours_source": "https://www.restaurantji.com/in/portage/rusty-nail-sports-bar-and-grill-/",
+    "description": "Neighborhood sports bar featuring burgers, wings, nachos, sandwiches and breakfast. Pool, darts and outdoor seating complement the casual pub atmosphere. Kitchen hours may differ from bar hours.",
+    "profile_review_date": "2026-11-29"
   },
   {
     "id": "pt-32",
@@ -1188,124 +1217,333 @@ const portageSeed=[
       "Chinese & Asian"
     ],
     "primary_category": "Chinese & Asian",
-    "address": null,
-    "phone": null,
+    "address": "6222 Central Ave, Portage, IN 46368",
+    "phone": "219-762-2388",
     "website": null,
     "city_slug": "portage",
     "approved": true,
     "is_example": false,
     "featured": false,
     "soup_enabled": false,
-    "verificationStatus": "candidate",
-    "address_source": "https://www.restaurantji.com/in/portage/"
+    "verificationStatus": "researched",
+    "address_source": "https://www.restaurantji.com/in/portage/",
+    "menu_url": "https://www.seamless.com/menu/jade-garden-6222-central-ave-portage/8693976",
+    "weekly_hours": {
+      "Mon": [
+        "11:00-20:30"
+      ],
+      "Tue": [
+        "11:00-20:30"
+      ],
+      "Wed": [
+        "11:00-20:30"
+      ],
+      "Thu": [
+        "11:00-20:30"
+      ],
+      "Fri": [
+        "11:00-20:30"
+      ],
+      "Sat": [
+        "11:00-20:30"
+      ],
+      "Sun": []
+    },
+    "hours_source": "https://www.restaurantji.com/in/portage/jade-garden-/",
+    "description": "Central Avenue Chinese takeout restaurant offering fried rice, lo mein, chop suey, sweet and sour chicken and vegetable dishes. A convenient stop for classic Chinese-American favorites.",
+    "vegetarian": true,
+    "dietary_notes": "Vegetarian choices reported in the business listing; ask about stocks and sauces.",
+    "profile_review_date": "2026-11-29",
+    "dietary_tags_enabled": true
   },
   {
     "id": "pt-33",
     "name": "La Cabaña",
     "categories": [
-      "Mexican"
+      "Mexican",
+      "Family Dining"
     ],
     "primary_category": "Mexican",
-    "address": null,
-    "phone": null,
-    "website": null,
+    "address": "6510 US Highway 6, Portage, IN 46368",
+    "phone": "219-734-6143",
+    "website": "https://lacabanarestaurants.com/",
     "city_slug": "portage",
     "approved": true,
     "is_example": false,
     "featured": false,
     "soup_enabled": false,
-    "verificationStatus": "candidate",
-    "address_source": "https://www.restaurantji.com/in/portage/"
+    "verificationStatus": "researched",
+    "address_source": "https://www.restaurantji.com/in/portage/",
+    "menu_url": "https://lacabanarestaurants.com/",
+    "allergen_menu_url": "https://lacabanarestaurants.com/allergen-matrix.html",
+    "weekly_hours": {
+      "Mon": [],
+      "Tue": [
+        "11:00-22:00"
+      ],
+      "Wed": [
+        "11:00-22:00"
+      ],
+      "Thu": [
+        "11:00-22:00"
+      ],
+      "Fri": [
+        "11:00-22:30"
+      ],
+      "Sat": [
+        "11:00-22:30"
+      ],
+      "Sun": [
+        "11:00-21:00"
+      ]
+    },
+    "hours_source": "https://lacabanarestaurants.com/contact-us.html",
+    "description": "Mexican restaurant and cantina offering fajitas, enchiladas, tacos, seafood and vegetarian combinations. Its published allergen matrix helps diners discuss specific ingredients with staff.",
+    "vegetarian": true,
+    "dietary_notes": "Official allergen chart available. Ask staff about gluten-free modifications and cross-contact.",
+    "profile_review_date": "2026-11-29",
+    "dietary_tags_enabled": true
   },
   {
     "id": "pt-34",
     "name": "Cinco de Mayo Mexican Bar & Grill",
     "categories": [
-      "Mexican"
+      "Mexican",
+      "Family Dining"
     ],
     "primary_category": "Mexican",
     "address": "3380 Willowcreek Rd, Portage, IN 46368",
-    "phone": null,
+    "phone": "219-763-3833",
     "website": null,
     "city_slug": "portage",
     "approved": true,
     "is_example": false,
     "featured": false,
     "soup_enabled": false,
-    "verificationStatus": "candidate",
-    "address_source": "https://www.restaurantji.com/in/portage/"
+    "verificationStatus": "researched",
+    "address_source": "https://www.restaurantji.com/in/portage/",
+    "menu_url": "https://www.ubereats.com/store/cinco-de-mayo/9TexBeTyWzqLz5Zp9XVafg",
+    "ubereats_url": "https://www.ubereats.com/store/cinco-de-mayo/9TexBeTyWzqLz5Zp9XVafg",
+    "weekly_hours": {
+      "Mon": [
+        "10:00-22:00"
+      ],
+      "Tue": [
+        "10:00-22:00"
+      ],
+      "Wed": [
+        "10:00-22:00"
+      ],
+      "Thu": [
+        "10:00-22:00"
+      ],
+      "Fri": [
+        "10:00-22:00"
+      ],
+      "Sat": [
+        "10:00-02:00"
+      ],
+      "Sun": [
+        "10:00-14:00"
+      ]
+    },
+    "hours_source": "https://5demayo.co/contact-us/",
+    "description": "Mexican cuisine and cantina serving traditional entrées, tacos and combination meals. The restaurant offers casual dining and a full bar, with delivery listings available online.",
+    "dietary_notes": "Official menu link redirects to unrelated content and is not included. Sunday hours on official contact page conflict with its general hours; confirm before visiting.",
+    "profile_review_date": "2026-11-29"
   },
   {
     "id": "pt-35",
     "name": "Aurelio's Pizza",
     "categories": [
-      "Pizza"
+      "Pizza",
+      "Italian"
     ],
     "primary_category": "Pizza",
-    "address": null,
-    "phone": null,
-    "website": null,
+    "address": "6500 US Route 6, Portage, IN 46368",
+    "phone": "219-763-7788",
+    "website": "https://www.aureliospizza.com/location/portage/",
     "city_slug": "portage",
     "approved": true,
     "is_example": false,
     "featured": false,
     "soup_enabled": false,
-    "verificationStatus": "candidate",
-    "address_source": "https://www.restaurantji.com/in/portage/"
+    "verificationStatus": "researched",
+    "address_source": "https://www.restaurantji.com/in/portage/",
+    "menu_url": "https://www.aureliospizza.com/location/portage/",
+    "ordering_url": "https://order.aureliospizza.com/c/aurelios/locations/portage",
+    "doordash_url": "https://www.doordash.com/store/aurelio%27s-pizza-portage-35487857/",
+    "ubereats_url": "https://www.ubereats.com/store/aurelios-pizza-portage/4mzBT-eoWQOPtIf7shV8JQ",
+    "weekly_hours": {
+      "Mon": [
+        "15:00-20:30"
+      ],
+      "Tue": [
+        "15:00-20:30"
+      ],
+      "Wed": [
+        "15:00-20:30"
+      ],
+      "Thu": [
+        "15:00-20:30"
+      ],
+      "Fri": [
+        "15:00-20:30"
+      ],
+      "Sat": [
+        "15:00-20:30"
+      ],
+      "Sun": [
+        "15:00-20:30"
+      ]
+    },
+    "hours_source": "https://www.aureliospizza.com/location/portage/",
+    "description": "Regional pizzeria serving signature thin-crust pizza, specialty pies, salads and Italian favorites. The Portage location offers dine-in, carryout, catering and online ordering, including gluten-free crust choices.",
+    "vegetarian": true,
+    "dietary_options": [
+      "gluten-free"
+    ],
+    "dietary_notes": "Gluten-free pizza crust listed. Shared kitchen; confirm cross-contact precautions.",
+    "profile_review_date": "2026-11-29",
+    "dietary_tags_enabled": true
   },
   {
     "id": "pt-36",
     "name": "Andy's Red Hots",
     "categories": [
-      "American"
+      "American",
+      "Burgers",
+      "Sandwiches & Subs"
     ],
     "primary_category": "American",
-    "address": null,
-    "phone": null,
+    "address": "6220 Central Ave, Portage, IN 46368",
+    "phone": "219-763-2333",
     "website": null,
     "city_slug": "portage",
     "approved": true,
     "is_example": false,
     "featured": false,
     "soup_enabled": false,
-    "verificationStatus": "candidate",
-    "address_source": "https://www.restaurantji.com/in/portage/"
+    "verificationStatus": "researched",
+    "address_source": "https://www.restaurantji.com/in/portage/",
+    "menu_url": "https://www.zmenu.com/andys-red-hots-portage-online-menu/",
+    "weekly_hours": {
+      "Mon": [
+        "10:30-19:30"
+      ],
+      "Tue": [
+        "10:30-19:30"
+      ],
+      "Wed": [
+        "10:30-19:30"
+      ],
+      "Thu": [
+        "10:30-19:30"
+      ],
+      "Fri": [
+        "10:30-19:30"
+      ],
+      "Sat": [
+        "10:30-19:30"
+      ],
+      "Sun": []
+    },
+    "hours_source": "https://www.restaurantji.com/in/portage/andys-red-hots-/",
+    "description": "Longstanding Central Avenue hot dog shop serving Chicago-style hot dogs, Italian beef, Polish sausage, burgers and fries. A casual option for a quick lunch or classic regional comfort food.",
+    "profile_review_date": "2026-11-29"
   },
   {
     "id": "pt-37",
     "name": "Mark O's Bar & Grill",
     "categories": [
-      "Pub & Bar"
+      "Pub & Bar",
+      "American"
     ],
     "primary_category": "Pub & Bar",
-    "address": null,
-    "phone": null,
-    "website": null,
+    "address": "2385 Willowcreek Rd, Portage, IN 46368",
+    "phone": "219-763-3779",
+    "website": "https://www.markosbarandgrill.com/",
     "city_slug": "portage",
     "approved": true,
     "is_example": false,
     "featured": false,
     "soup_enabled": false,
-    "verificationStatus": "candidate",
-    "address_source": "https://www.restaurantji.com/in/portage/"
+    "verificationStatus": "researched",
+    "address_source": "https://www.restaurantji.com/in/portage/",
+    "menu_url": "https://www.markosbarandgrill.com/",
+    "weekly_hours": {
+      "Mon": [
+        "11:00-22:00"
+      ],
+      "Tue": [
+        "11:00-22:00"
+      ],
+      "Wed": [
+        "11:00-22:00"
+      ],
+      "Thu": [
+        "11:00-22:00"
+      ],
+      "Fri": [
+        "11:00-23:00"
+      ],
+      "Sat": [
+        "11:00-23:00"
+      ],
+      "Sun": [
+        "11:00-21:00"
+      ]
+    },
+    "hours_source": "https://www.markosbarandgrill.com/",
+    "description": "Regional neighborhood bar and grill offering pub meals, draft beer and cocktails. The Portage location serves lunch and dinner, with bar service continuing after the kitchen closes.",
+    "hours_notice": "Listed hours are kitchen hours; bar open daily 11 AM–3:30 AM.",
+    "profile_review_date": "2026-11-29"
   },
   {
     "id": "pt-38",
     "name": "Mexico Lindo Mexican Restaurant Bar & Grill",
     "categories": [
-      "Mexican"
+      "Mexican",
+      "Family Dining"
     ],
     "primary_category": "Mexican",
     "address": "5908 US Highway 6, Portage, IN 46368",
-    "phone": null,
-    "website": null,
+    "phone": "219-841-9843",
+    "website": "https://www.mexicolindobarandgrill.com/",
     "city_slug": "portage",
     "approved": true,
     "is_example": false,
     "featured": false,
     "soup_enabled": false,
-    "verificationStatus": "candidate",
-    "address_source": "https://www.restaurantji.com/in/portage/"
+    "verificationStatus": "researched",
+    "address_source": "https://www.restaurantji.com/in/portage/",
+    "menu_url": "https://www.mexicolindobarandgrill.com/menu",
+    "weekly_hours": {
+      "Mon": [
+        "11:00-21:00"
+      ],
+      "Tue": [
+        "11:00-21:00"
+      ],
+      "Wed": [
+        "11:00-21:00"
+      ],
+      "Thu": [
+        "11:00-21:00"
+      ],
+      "Fri": [
+        "11:00-22:00"
+      ],
+      "Sat": [
+        "10:00-02:00"
+      ],
+      "Sun": [
+        "10:00-20:00"
+      ]
+    },
+    "hours_source": "https://www.mexicolindobarandgrill.com/locations-and-hours",
+    "description": "Regional Mexican restaurant and bar offering traditional Mexican entrées, seafood and drinks. The Portage location serves lunch and dinner in a casual setting.",
+    "profile_review_date": "2026-11-29"
   },
   {
     "id": "pt-39",
@@ -1314,34 +1552,96 @@ const portageSeed=[
       "Chinese & Asian"
     ],
     "primary_category": "Chinese & Asian",
-    "address": null,
-    "phone": null,
+    "address": "2555 Willowcreek Rd, Portage, IN 46368",
+    "phone": "219-762-8858",
     "website": null,
     "city_slug": "portage",
     "approved": true,
     "is_example": false,
     "featured": false,
     "soup_enabled": false,
-    "verificationStatus": "candidate",
-    "address_source": "https://www.restaurantji.com/in/portage/"
+    "verificationStatus": "researched",
+    "address_source": "https://www.restaurantji.com/in/portage/",
+    "menu_url": "https://www.doordash.com/store/first-wok-portage-32560973/",
+    "doordash_url": "https://www.doordash.com/store/first-wok-portage-32560973/",
+    "weekly_hours": {
+      "Mon": [
+        "11:00-21:30"
+      ],
+      "Tue": [],
+      "Wed": [
+        "11:00-21:30"
+      ],
+      "Thu": [
+        "11:00-21:30"
+      ],
+      "Fri": [
+        "11:00-21:30"
+      ],
+      "Sat": [
+        "11:00-21:30"
+      ],
+      "Sun": [
+        "12:00-21:30"
+      ]
+    },
+    "hours_source": "https://www.restaurantji.com/in/portage/first-wok-/",
+    "description": "Chinese takeout restaurant offering Szechuan, Hunan and Cantonese-style dishes, combination meals, rice and noodles. Online delivery is available through its Portage ordering listing.",
+    "dietary_notes": "Former website redirects to unrelated content; omitted.",
+    "profile_review_date": "2026-11-29"
   },
   {
     "id": "pt-40",
     "name": "Gelsosomo's Pizzeria",
     "categories": [
-      "Pizza"
+      "Pizza",
+      "Italian"
     ],
     "primary_category": "Pizza",
-    "address": null,
-    "phone": null,
-    "website": "https://gelpizza.com/portage",
+    "address": "5023 US Highway 6, Portage, IN 46368",
+    "phone": "219-763-1545",
+    "website": "https://gelsportage.com/",
     "city_slug": "portage",
     "approved": true,
     "is_example": false,
     "featured": false,
     "soup_enabled": false,
-    "verificationStatus": "candidate",
-    "address_source": "https://www.restaurantji.com/in/portage/"
+    "verificationStatus": "researched",
+    "address_source": "https://www.restaurantji.com/in/portage/",
+    "menu_url": "https://gelsportage.com/menu",
+    "ordering_url": "https://order.toasttab.com/online/gelsosomos-pizzeria-portage",
+    "weekly_hours": {
+      "Mon": [
+        "11:00-21:00"
+      ],
+      "Tue": [
+        "11:00-21:00"
+      ],
+      "Wed": [
+        "11:00-21:00"
+      ],
+      "Thu": [
+        "11:00-21:00"
+      ],
+      "Fri": [
+        "11:00-22:00"
+      ],
+      "Sat": [
+        "11:00-22:00"
+      ],
+      "Sun": [
+        "11:00-21:00"
+      ]
+    },
+    "hours_source": "https://gelsportage.com/",
+    "description": "Northwest Indiana pizzeria established in 1979, offering specialty and build-your-own pizzas, calzones, salads and appetizers. Enjoy dine-in service or order online, with gluten-free pizza crust available.",
+    "vegetarian": true,
+    "dietary_options": [
+      "gluten-free"
+    ],
+    "dietary_notes": "Gluten-free build-your-own pizza listed on official ordering menu. Confirm shared kitchen precautions.",
+    "profile_review_date": "2026-11-29",
+    "dietary_tags_enabled": true
   },
   {
     "id": "pt-41",
@@ -1351,33 +1651,93 @@ const portageSeed=[
     ],
     "primary_category": "Chinese & Asian",
     "address": "5920 US Highway 6, Portage, IN 46368",
-    "phone": null,
-    "website": null,
+    "phone": "219-763-7776",
+    "website": "https://www.greatwallportage.com/",
     "city_slug": "portage",
     "approved": true,
     "is_example": false,
     "featured": false,
     "soup_enabled": false,
-    "verificationStatus": "candidate",
-    "address_source": "https://www.restaurantji.com/in/portage/"
+    "verificationStatus": "researched",
+    "address_source": "https://www.restaurantji.com/in/portage/",
+    "menu_url": "https://www.greatwallportage.com/",
+    "ordering_url": "https://www.greatwallportage.com/",
+    "weekly_hours": {
+      "Mon": [],
+      "Tue": [
+        "11:00-21:30"
+      ],
+      "Wed": [
+        "11:00-21:30"
+      ],
+      "Thu": [
+        "11:00-21:30"
+      ],
+      "Fri": [
+        "11:00-21:30"
+      ],
+      "Sat": [
+        "11:00-21:30"
+      ],
+      "Sun": [
+        "12:00-21:00"
+      ]
+    },
+    "hours_source": "https://www.greatwallportage.com/",
+    "description": "Chinese buffet and takeout restaurant offering a variety of Chinese-American dishes. Pickup and delivery are available through its online ordering website.",
+    "hours_notice": "Published hours are takeout hours; confirm buffet hours.",
+    "profile_review_date": "2026-11-29"
   },
   {
     "id": "pt-42",
     "name": "Portage House of Pancakes",
     "categories": [
-      "Breakfast & Brunch"
+      "Breakfast & Brunch",
+      "Family Dining",
+      "American"
     ],
     "primary_category": "Breakfast & Brunch",
     "address": "5900 US Highway 6, Portage, IN 46368",
-    "phone": null,
+    "phone": "219-762-9588",
     "website": null,
     "city_slug": "portage",
     "approved": true,
     "is_example": false,
     "featured": false,
     "soup_enabled": false,
-    "verificationStatus": "candidate",
-    "address_source": "https://www.restaurantji.com/in/portage/"
+    "verificationStatus": "researched",
+    "address_source": "https://www.restaurantji.com/in/portage/",
+    "menu_url": "https://order.online/store/23446367",
+    "ordering_url": "https://order.online/store/23446367",
+    "ubereats_url": "https://www.ubereats.com/store/portage-house-of-pancakes/1GO8zkF9XoSW5Pb9G6vH0g",
+    "weekly_hours": {
+      "Mon": [
+        "06:00-15:30"
+      ],
+      "Tue": [
+        "06:00-15:30"
+      ],
+      "Wed": [
+        "06:00-15:30"
+      ],
+      "Thu": [
+        "06:00-15:30"
+      ],
+      "Fri": [
+        "06:00-20:00"
+      ],
+      "Sat": [
+        "06:00-20:00"
+      ],
+      "Sun": [
+        "06:00-15:30"
+      ]
+    },
+    "hours_source": "https://www.restaurantji.com/in/portage/portage-house-of-pancakes-/",
+    "description": "Family diner serving pancakes, waffles, crepes, omelets, skillets and traditional breakfast favorites, along with sandwiches, salads and lunch entrées. Online pickup and delivery options are available.",
+    "vegetarian": true,
+    "profile_review_date": "2026-11-29",
+    "dietary_tags_enabled": true
   }
 ];
 const crownPointSeed=portageSeed;

@@ -1,3 +1,4 @@
-# Prelaunch: indexing disabled via sitewide X-Robots-Tag and HTML meta tags.
 User-agent: *
 Allow: /
+Disallow: /api/
+Sitemap: https://crownpointfoodie.com/sitemap.xml

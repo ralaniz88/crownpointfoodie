@@ -3,12 +3,43 @@
   "rewrites": [
     {
       "source": "/restaurants/:slug",
-      "destination": "/restaurant"
+      "destination": "/api/seo?slug=:slug"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/seo?sitemap=1"
     }
   ],
   "headers": [
     {
-      "source": "/(.*)",
+      "source": "/management.html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/memberships",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/memberships.html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/management",
       "headers": [
         {
           "key": "X-Robots-Tag",
@@ -17,6 +48,11 @@
       ]
     }
   ],
+  "functions": {
+    "api/seo.js": {
+      "includeFiles": "restaurant.html"
+    }
+  },
   "redirects": [
     {
       "source": "/memberships",

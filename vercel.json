@@ -72,7 +72,7 @@
   ],
   "functions": {
     "api/seo.js": {
-      "includeFiles": "{restaurant,directory}.html"
+      "includeFiles": "*.html"
     }
   },
   "redirects": [
